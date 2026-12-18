@@ -98,13 +98,18 @@ textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-s
 .plot{position:relative;height:200px;margin:22px 0 0 30px}
 .gl{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
 .gl span{position:absolute;right:calc(100% + 8px);top:-10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--axis)}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));border-bottom:1px solid var(--axis)}
 .col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;border-radius:6px 6px 0 0}
 .col:hover,.col.on{background:var(--tint)}
-.col .b{width:min(24px,55%);background:var(--s1);border-radius:4px 4px 0 0}
+.col .b{width:min(24px,55%);background:var(--s1);border-radius:4px 4px 0 0;flex-shrink:0}
 .col .cap{font-size:13px;font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
-.xl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-left:30px;padding-top:6px;font-size:13px;color:var(--muted);text-align:center;line-height:1.25}
+.xl{display:grid;grid-template-columns:repeat(var(--n,7),minmax(0,1fr));margin-left:30px;padding-top:6px;font-size:13px;color:var(--muted);text-align:center;line-height:1.25}
 .xl span{display:block}
+.wk .col{border-radius:4px 4px 0 0}
+.wk .col .b{width:min(24px,72%)}
+.wk .xl{text-align:left}
+.wk .xl span{white-space:nowrap;overflow:visible;border-left:1px solid var(--line);padding-left:3px}
+.wk .xl span:empty{border-left:0}
 
 /* row bars */
 .rows{display:grid;gap:4px}
@@ -260,21 +265,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-18T11:45:00-05:00",
-    "windowDays": 60,
+    "lastUpdated": "2026-12-18T12:26:55-05:00",
+    "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
-    "method": "Mentions, platform, country, sentiment and the 7-day trend are counted from the coverage list on each tab, so every number traces to a clickable item. Reach and social echo are approximate estimates; their links let you check outlet audiences and social chatter yourself. Country is the outlet's headquarters (approximate). Sentiment is a per-item headline read, shown on every item."
+    "method": "Mentions, platform, country, sentiment, the weekly chart and the 7-day trend are counted from the coverage list on each tab, so every number traces to a clickable item. The window is the last 26 weeks (about 6 months) ending on the update day; older weeks may be under-counted because free search surfaces fewer older items. Reach and social echo are rough estimates; their links let you check outlet audiences and social chatter yourself. Country is the outlet's headquarters (approximate). Sentiment is a per-item headline read, shown on every item."
   },
   "tabs": [
     {
       "id": "investment",
       "label": "ZenaTech Investment",
-      "headline": "Revenue targets rise while ZENA trades under US$1",
-      "summary": "Coverage centres on the C$100M fiscal 2027 target, about C$20M of it already from signed contracts, and a C$40M+ fiscal 2026 estimate. Most items are syndicated company releases; the one critical thread is the Nasdaq bid-price notice.",
+      "headline": "Revenue climbs fast while ZENA sinks below US$1",
+      "summary": "Six months of coverage tracks acquisition-led growth: Q2 revenue up 316%, a C$13.4–14.8M Q3 estimate and a C$100M fiscal 2027 target. Critical items focus on continuing losses (C$22.5M in Q2) and the Nasdaq bid-price notice after shares fell under US$1. Most items are syndicated company releases.",
       "reach": {
-        "value": 2100000,
-        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "value": 4000000,
+        "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
         "sources": [
           {
             "label": "Finviz audience (Similarweb)",
@@ -291,8 +296,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         ]
       },
       "socialEcho": {
-        "value": 450,
-        "note": "Approximate posts, replies and reposts about $ZENA on X, Stocktwits and Reddit.",
+        "value": 1350,
+        "note": "Rough six-month estimate of posts, replies and reposts about $ZENA on X, Stocktwits and Reddit, scaled from the 60-day count.",
         "sources": [
           {
             "label": "$ZENA on Stocktwits",
@@ -316,22 +321,22 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "signed contracts",
           "backlog",
           "EBITDA breakeven",
-          "AI-powered revenue",
           "organic growth",
-          "drive growth",
+          "316%",
+          "seventh consecutive quarter",
           "shares rose"
         ],
         "neutral": [
           "fiscal 2027",
           "preliminary",
           "unaudited",
-          "forward-looking",
           "non-IFRS",
           "Drone as a Service",
           "Nasdaq",
-          "C$70M",
           "C$100M",
-          "SaaS"
+          "Zoo Office",
+          "investor",
+          "Q3 2026"
         ],
         "negative": [
           "bid price notice",
@@ -339,11 +344,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "under US$1.00",
           "cure period",
           "reverse split",
+          "losses continue",
+          "net loss",
           "no assurance",
-          "not a guarantee",
           "not IFRS revenue",
-          "deferred",
-          "timing is uncertain"
+          "down 5.42%"
         ]
       },
       "facts": {
@@ -376,20 +381,37 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
             "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue"
           },
           {
+            "label": "Q2 2026 revenue",
+            "value": "C$9.3M",
+            "note": "Up 316% year over year; Drone as a Service about 93% of it.",
+            "outlet": "Finviz",
+            "date": "2026-09-29",
+            "url": "https://finviz.com/news/396406/zenatech-reports-425-first-half-and-316-second-quarter-year-over-year-revenue-growth-as-drone-as-a-service-segment-continues-to-scale"
+          },
+          {
+            "label": "Q2 2026 net loss",
+            "value": "C$22.5M",
+            "note": "More than twice the quarter's revenue.",
+            "outlet": "Inc.",
+            "date": "2026-10",
+            "approxDate": true,
+            "url": "https://www.inc.com/netta-jenkins/zenatech-is-buying-traditional-businesses-and-giving-them-an-ai-powered-upgrade/91438034"
+          },
+          {
+            "label": "Q3 2026 revenue (preliminary)",
+            "value": "C$13.4–14.8M",
+            "note": "Unaudited estimate, 44%–59% above Q2.",
+            "outlet": "Finviz",
+            "date": "2026-10-13",
+            "url": "https://finviz.com/news/401618/zenatech-reports-over-27-organic-growth-across-existing-drone-as-a-service-operations-and-estimates-q3-2026-total-revenue-in-range-of-c134-million-to-c148-million"
+          },
+          {
             "label": "FY2026 revenue (preliminary)",
             "value": "> C$40M",
             "note": "Unaudited; more than triple fiscal 2025.",
             "outlet": "Finviz",
             "date": "2026-12-15",
             "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue"
-          },
-          {
-            "label": "Drone as a Service share of H1 2026 revenue",
-            "value": "≈ 93%",
-            "note": "Shows how dependent revenue is on the acquired service firms.",
-            "outlet": "Finviz",
-            "date": "2026-12-15",
-            "url": "https://finviz.com/news/433803/zenatech-expects-2026-revenue-to-exceed-c40-million-as-drone-services-drive-growth"
           },
           {
             "label": "FY2027 revenue target",
@@ -455,6 +477,28 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "outlet": "Kalkine Media",
           "sentiment": "negative",
           "url": "https://kalkine.com/news/announcements/zenatech-receives-nasdaq-bid-price-notice-rejects-reverse-split"
+        },
+        {
+          "title": "Q3 2026 revenue estimated at C$13.4–14.8M, with over 27% organic DaaS growth",
+          "date": "2026-10-13",
+          "outlet": "Finviz",
+          "sentiment": "positive",
+          "url": "https://finviz.com/news/401618/zenatech-reports-over-27-organic-growth-across-existing-drone-as-a-service-operations-and-estimates-q3-2026-total-revenue-in-range-of-c134-million-to-c148-million"
+        },
+        {
+          "title": "Q2 revenue up 316% to C$9.3M; first half up 425%",
+          "date": "2026-09-29",
+          "outlet": "Finviz",
+          "sentiment": "positive",
+          "url": "https://finviz.com/news/396406/zenatech-reports-425-first-half-and-316-second-quarter-year-over-year-revenue-growth-as-drone-as-a-service-segment-continues-to-scale"
+        },
+        {
+          "title": "Quiver: Q2 revenue up, but losses continue",
+          "date": "2026-09-30",
+          "approxDate": true,
+          "outlet": "Quiver Quantitative",
+          "sentiment": "negative",
+          "url": "https://www.quiverquant.com/news/ZenaTech%2C+Inc.+%28ZENA%29+Releases+Q2+2026+Earnings%3A+Revenue+Up+299%25+but+Losses+Continue"
         },
         {
           "title": "Adjusted EBITDA breakeven targeted for 2027",
@@ -631,6 +675,167 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "Adjusted EBITDA breakeven (non-IFRS) targeted for 2027; may be deferred to fund acquisitions, defense work or new technology."
+        },
+        {
+          "title": "ZenaTech Signs Multiple Offers to Acquire Land Surveying and Geospatial Services Companies Across the US, Canada and Australia Expected to Contribute C$40 Million in Revenue During the First 12 Months Following Closing",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/368000/zenatech-signs-multiple-offers-to-acquire-land-surveying-and-geospatial-services-companies-across-the-us-canada-and-australia-expected-to-contribute-c40-million-in-revenue-during-the-first-12-months-following-closing",
+          "date": "2026-07-14",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Offers, not closed deals: about C$40M of revenue expected in the first 12 months after closing, based on unaudited target figures. Closing needs due diligence and definitive agreements, with no assurance."
+        },
+        {
+          "title": "ZenaTech Expands AI Drone Commercialisation as DaaS Contributes 93% of Q1 Revenue",
+          "outlet": "Malay Mail",
+          "url": "https://www.malaymail.com/news/money/mediaoutreach/2026/07/22/zenatech-expands-ai-drone-commercialisation-as-daas-contributes-93-of-q1-revenue/477206",
+          "date": "2026-07-22",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Distributed release: Drone as a Service made up about 93% of Q1 2026 revenue."
+        },
+        {
+          "title": "ZenaTech Completes Acquisition of ESM Software, Adding Strategy Execution and Compliance Software to Its Enterprise SaaS Division with Revenue from Government, Healthcare and Financial Services Customers",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/385207/zenatech-completes-acquisition-of-esm-software-adding-strategy-execution-and-compliance-software-to-its-enterprise-saas-division-with-revenue-from-government-healthcare-and-financial-services-customers",
+          "date": "2026-08-25",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Boston-based ESM Software joins the Enterprise SaaS division and is to be folded into Zoo Office, a platform still in beta. Terms were not disclosed."
+        },
+        {
+          "title": "ZenaTech Acquires ESM Software to Expand Enterprise SaaS and Zoo Office Platform",
+          "outlet": "Quiver Quantitative",
+          "url": "https://www.quiverquant.com/news/ZenaTech+Acquires+ESM+Software+to+Expand+Enterprise+SaaS+and+Zoo+Office+Platform",
+          "date": "2026-08-25",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Recap of the ESM Software deal; no purchase price was given."
+        },
+        {
+          "title": "ZenaTech to Showcase Drone as a Service Growth and ZenaDrone Defense Solutions at Series of US and Global Investor and Defense Events",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/387319/zenatech-to-showcase-drone-as-a-service-growth-and-zenadrone-defense-solutions-at-series-of-us-and-global-investor-and-defense-events",
+          "date": "2026-09-01",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Calendar of investor conferences and defense shows running through October."
+        },
+        {
+          "title": "ZenaTech Reports 425% First Half and 316% Second Quarter Year-Over-Year Revenue Growth as Drone as a Service Segment Continues to Scale",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/396406/zenatech-reports-425-first-half-and-316-second-quarter-year-over-year-revenue-growth-as-drone-as-a-service-segment-continues-to-scale",
+          "date": "2026-09-29",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Q2 revenue C$9.3M (+316%) and first-half revenue C$17.7M (+425%); Drone as a Service was about 93% of the total."
+        },
+        {
+          "title": "ZenaTech Reports Q2 Revenue Of C$9.3 Million, Up 316%",
+          "outlet": "Pulse 2.0",
+          "url": "https://pulse2.com/zenatech-reports-q2-revenue-of-c9-3-million-up-316/",
+          "date": "2026-09-29",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Recap of Q2: C$9.3M revenue, with Drone as a Service at C$8.1M."
+        },
+        {
+          "title": "ZenaTech, Inc. (ZENA) Releases Q2 2026 Earnings: Revenue Up 299% but Losses Continue",
+          "outlet": "Quiver Quantitative",
+          "url": "https://www.quiverquant.com/news/ZenaTech%2C+Inc.+%28ZENA%29+Releases+Q2+2026+Earnings%3A+Revenue+Up+299%25+but+Losses+Continue",
+          "date": "2026-09-30",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "US-dollar view of Q2: about US$6.6M revenue, and losses continue. Its figures differ from the company's C$ numbers."
+        },
+        {
+          "title": "ZenaTech revenue jumps 316% as drone-as-a-service acquisitions reshape growth story",
+          "outlet": "Business News Today",
+          "url": "https://business-news-today.com/zenatech-revenue-jumps-316-as-drone-as-a-service-acquisitions-reshape-growth-story/",
+          "date": "2026-09-30",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Analysis that separates acquired from organic growth when reading the 316% Q2 jump."
+        },
+        {
+          "title": "ZenaTech Letter to Shareholders Outlines 316% Q2 Revenue Growth and Seventh Consecutive Quarter of Sequential Growth",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/397731/zenatech-letter-to-shareholders-outlines-316-q2-revenue-growth-and-seventh-consecutive-quarter-of-sequential-growth",
+          "date": "2026-10-01",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "CEO letter: seventh straight quarter of sequential revenue growth; Drone as a Service about 93% of Q2 revenue."
+        },
+        {
+          "title": "ZenaTech Reports Over 27% Organic Growth Across Existing Drone as a Service Operations and Estimates Q3 2026 Total Revenue in Range of C$13.4 Million to C$14.8 Million",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/401618/zenatech-reports-over-27-organic-growth-across-existing-drone-as-a-service-operations-and-estimates-q3-2026-total-revenue-in-range-of-c134-million-to-c148-million",
+          "date": "2026-10-13",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Preliminary, unaudited Q3 2026 revenue estimate of C$13.4M–C$14.8M, 44%–59% above Q2; existing DaaS operations grew organically by over 27%."
+        },
+        {
+          "title": "ZenaTech Reports 27.1% Organic Drone Services Growth and Raises Third Quarter Revenue Outlook",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/401735/zenatech-reports-271-organic-drone-services-growth-and-raises-third-quarter-revenue-outlook",
+          "date": "2026-10-13",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "News write-up of the Q3 estimate and the organic growth figure."
+        },
+        {
+          "title": "ZenaTech Is Buying Traditional Businesses and Adding Drones. It's a Big Bet on a New Model",
+          "outlet": "Inc.",
+          "url": "https://www.inc.com/netta-jenkins/zenatech-is-buying-traditional-businesses-and-giving-them-an-ai-powered-upgrade/91438034",
+          "date": "2026-10",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "summary": "Contributor column on the buy-and-add-drones model. It notes the C$22.5M Q2 net loss and calls integration and margins the open questions."
+        },
+        {
+          "title": "Why ZenaTech, Inc.'s (ZENA) Stock Is Down 5.42%",
+          "outlet": "AAII",
+          "url": "https://www.aaii.com/investingideas/article/570255-why-zenatech-inc8217s-zena-stock-is-down-542",
+          "date": "2026-11-28",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Automated stock-move note; it names no specific catalyst."
         }
       ],
       "dataPages": [
@@ -679,11 +884,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     {
       "id": "drones",
       "label": "ZenaDrone / DaaS / Clients",
-      "headline": "Survey contract wins carry the Drone as a Service story",
-      "summary": "Coverage is mostly company-issued: solar and DOT survey contracts, the ZenaWorx platform and an early-stage AI chip program. No critical third-party coverage turned up in the window, so negative terms are few.",
+      "headline": "Acquisitions, survey contracts and defense tests drive the DaaS story",
+      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 24 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027.",
       "reach": {
-        "value": 1800000,
-        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "value": 4500000,
+        "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
         "sources": [
           {
             "label": "Yahoo Finance audience (Similarweb)",
@@ -700,8 +905,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         ]
       },
       "socialEcho": {
-        "value": 320,
-        "note": "Approximate posts, replies and reposts about ZenaDrone and its services on X, Stocktwits and Reddit.",
+        "value": 960,
+        "note": "Rough six-month estimate of posts, replies and reposts about ZenaDrone and its services on X, Stocktwits and Reddit, scaled from the 60-day count.",
         "sources": [
           {
             "label": "ZenaDrone on X (live search)",
@@ -723,29 +928,33 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "solar",
           "DOT survey",
           "ZenaWorx",
-          "AI chips",
           "acquisition",
-          "follow-on",
-          "potential revenue",
-          "commercial momentum",
-          "data center"
+          "AI chips",
+          "AI data center",
+          "award",
+          "Interceptor P-1",
+          "Blue UAS"
         ],
         "neutral": [
           "Drone as a Service",
-          "ZenaDrone 1000",
-          "IQ series",
-          "Quantum OS",
+          "ZenaDrone 2000",
+          "quantum navigation",
+          "GPS-denied",
           "post-quantum",
           "LiDAR",
-          "NSA",
-          "permitting reform",
+          "Sharjah",
+          "patents",
           "prototype",
-          "Mid-Atlantic"
+          "Defence Drone Initiative"
         ],
         "negative": [
           "early-stage",
           "remains in development",
-          "comes later"
+          "comes later",
+          "slip",
+          "not a contract award",
+          "not independently verified",
+          "still in progress"
         ]
       },
       "contracts": {
@@ -831,11 +1040,25 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "url": "https://www.globenewswire.com/news-release/2026/11/10/3399384/0/en/zenatech-s-drone-as-a-service-wins-three-new-mid-atlantic-dot-survey-contracts-bringing-department-of-transportation-work-to-over-500-000-in-revenue-over-eight-projects.html"
         },
         {
-          "title": "ZenaWorx: drone and LiDAR construction intelligence aimed at AI data center builds",
-          "date": "2026-10-20",
-          "outlet": "FinancialContent",
+          "title": "Qualified supplier for Canada's Defence Drone Initiative Marketplace (not a contract award)",
+          "date": "2026-09-17",
+          "outlet": "Finviz",
           "sentiment": "positive",
-          "url": "https://www.financialcontent.com/article/b2idigital-2026-10-20-zenatech-details-zenaworx-drone-based-construction-intelligence-platform-targeting-ai-data-center-development"
+          "url": "https://finviz.com/news/393261/zenatech-selected-for-canadas-defence-drone-initiative-marketplace-expanding-opportunities-for-zenadrones-ai-powered-autonomous-drone-solutions"
+        },
+        {
+          "title": "Interceptor P-1 counter-drone platform begins flight testing in Arizona",
+          "date": "2026-07-28",
+          "outlet": "GlobeNewswire",
+          "sentiment": "positive",
+          "url": "https://globenewswire.com/news-release/2026/07/28/3334146/0/en/ZenaTech-s-ZenaDrone-Begins-Testing-Phase-for-Interceptor-P-1-Counter-UAS-Drone-Platform.html"
+        },
+        {
+          "title": "ZenaDrone 2000 interceptor's first flight now expected in 2027",
+          "date": "2026-10-19",
+          "outlet": "The Defense Post",
+          "sentiment": "neutral",
+          "url": "https://thedefensepost.com/2026/10/19/zenatech-autonomous-interceptor-flight/"
         },
         {
           "title": "29th Drone as a Service acquisition: Merritt Paul Land Surveying (Georgia, licensed in 17 states)",
@@ -843,13 +1066,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "outlet": "PrivSource",
           "sentiment": "positive",
           "url": "https://www.privsource.com/acquisitions/deal/zenatech-acquires-merritt-paul-land-surveying-llc-ane_zIk1CvKJug"
-        },
-        {
-          "title": "ZenaDrone 2000 heavy-lift interceptor advances toward flight testing",
-          "date": "",
-          "outlet": "Defense Advancement",
-          "sentiment": "neutral",
-          "url": "https://www.defenseadvancement.com/news/zenadrone-2000-heavy-lift-interceptor-advances-toward-flight-testing/"
         }
       ],
       "coverage": [
@@ -1018,6 +1234,263 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "The ZenaWorx release on the $ZENA Stocktwits news feed."
+        },
+        {
+          "title": "ZenaTech Expands Drone as a Service Platform with 24th Acquisition, Adding Green Earth Powerwashing Franchise Network",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/06/23/zenatech-expands-drone-as-a-service-platform-with-24th-acquisition-adding-green-earth-powerwashing-franchise-network/",
+          "date": "2026-06-23",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Florida power-washing franchise network; the company's eighth acquisition in Florida."
+        },
+        {
+          "title": "ZenaTech Closes 25th Acquisition with Alberta, Canada-Based Velocity Geomatics Inc., Expanding Drone as a Service into Environmental and Regulatory Services in the Oil and Gas Sector",
+          "outlet": "Barchart",
+          "url": "https://www.barchart.com/story/news/3319558/zenatech-closes-25th-acquisition-with-alberta-canada-based-velocity-geomatics-inc-expanding-drone-as-a-service-into-environmental-and-regulatory-services-in-the-oil-and-gas-sector",
+          "date": "2026-07-16",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Grande Prairie, Alberta acquisition adds environmental and regulatory services for oil and gas clients."
+        },
+        {
+          "title": "ZenaTech's ZenaDrone Begins Testing Phase for Interceptor P-1 Counter-UAS Drone Platform",
+          "outlet": "GlobeNewswire",
+          "url": "https://globenewswire.com/news-release/2026/07/28/3334146/0/en/ZenaTech-s-ZenaDrone-Begins-Testing-Phase-for-Interceptor-P-1-Counter-UAS-Drone-Platform.html",
+          "date": "2026-07-28",
+          "platform": "other",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Initial flight testing of the low-cost, one-way Interceptor P-1 began near Mesa, Arizona; target price under US$5,000."
+        },
+        {
+          "title": "Flight Testing Begins for Low-Cost Interceptor P-1 Counter-Drone Platform",
+          "outlet": "Defense Advancement",
+          "url": "https://www.defenseadvancement.com/news/flight-testing-begins-for-low-cost-interceptor-p-1-counter-drone-platform/",
+          "date": "2026-07-29",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Defense trade press on the Interceptor P-1 flight tests in Arizona."
+        },
+        {
+          "title": "ZenaTech's DaaS Oil and Gas Business Enters a Strengthened Market with Higher Oil Prices and More Than US$500 Billion in Expected Canadian Energy Investment Over the Next Decade",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/07/30/zenatechs-daas-oil-and-gas-business-enters-a-strengthened-market-with-higher-oil-prices-and-more-than-us500-billion-in-expected-canadian-energy-investment-over-the-next-decade/",
+          "date": "2026-07-30",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Pitches the new oil and gas survey business against higher oil prices and expected Canadian energy investment."
+        },
+        {
+          "title": "ZenaTech Files Five Patents for ZenaDrone's Acoustic Drone Solution for Wildfire Suppression",
+          "outlet": "Nasdaq.com",
+          "url": "https://www.nasdaq.com/press-release/zenatech-files-five-patents-zenadrones-acoustic-drone-solution-wildfire-suppression-1",
+          "date": "2026-08-04",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Five patent filings for an acoustic wildfire-suppression drone; research and field testing continue through 2026 before any pilots."
+        },
+        {
+          "title": "ZenaTech Closes 27th Drone as a Service Acquisition Expanding into Idaho, Strengthening Drone-Based Surveying and Civil Engineering Services for Government and Construction Customers",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/08/06/zenatech-closes-27th-drone-as-a-service-acquisition-expanding-into-idaho-strengthening-drone-based-surveying-and-civil-engineering-services-for-government-and-construction-customers/",
+          "date": "2026-08-06",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Galena-Benchmark Engineering of Ketchum, Idaho: the company's first Idaho location."
+        },
+        {
+          "title": "ZenaTech's ZenaDrone Begins In-House PCB Flight Testing, Advancing Vertical Integration Strategy Toward NDAA-Compliant Blue UAS Certification and Expanded Defense Opportunities",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/08/11/zenatechs-zenadrone-begins-in-house-pcb-flight-testing-advancing-vertical-integration-strategy-toward-ndaa-compliant-blue-uas-certification-and-expanded-defense-opportunities/",
+          "date": "2026-08-11",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "In-house circuit boards now in flight tests, part of the path to Blue UAS certification, which is still in progress."
+        },
+        {
+          "title": "ZenaTech begins flight tests with in-house PCBs for US defence",
+          "outlet": "The Canberra Times",
+          "url": "https://www.canberratimes.com.au/story/9339257/zenatech-begins-flight-tests-with-in-house-pcbs-for-us-defence/",
+          "date": "2026-08-12",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Australian coverage of the in-house PCB flight tests aimed at US defence work."
+        },
+        {
+          "title": "ZenaTech Expands ZenaWorx Drone-Based Construction Monitoring Software to Include Digital Terrain Modeling and Signs First AI Data Center Customer",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/381775/zenatech-expands-zenaworx-drone-based-construction-monitoring-software-to-include-digital-terrain-modeling-and-signs-first-ai-data-center-customer",
+          "date": "2026-08-13",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "ZenaWorx adds digital terrain modeling and signs its first AI data center customer."
+        },
+        {
+          "title": "ZenaTech Closes 28th Drone as a Service Acquisition, Adding a Canadian-Based Civil and Structural Engineering Firm with Customers Across Five Provinces",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/08/20/zenatech-closes-28th-drone-as-a-service-acquisition-adding-a-canadian-based-civil-and-structural-engineering-firm-with-customers-across-five-provinces/",
+          "date": "2026-08-20",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Cogswell Engineering of Dartmouth, Nova Scotia; the third Canadian acquisition."
+        },
+        {
+          "title": "ZenaTech expands drone services with Canadian engineering acquisition",
+          "outlet": "engineering.com",
+          "url": "https://www.engineering.com/?p=150515",
+          "date": "2026-08-21",
+          "approxDate": true,
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Engineering trade press on the Cogswell deal; terms were not disclosed."
+        },
+        {
+          "title": "ZenaTech Named 2026 'Drone Technology of the Year' Winner by AgTech Breakthrough Awards",
+          "outlet": "National Law Review",
+          "url": "https://natlawreview.com/press-releases/zenatech-named-2026-drone-technology-year-winner-agtech-breakthrough-awards",
+          "date": "2026-08-27",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Industry award for ZenaDrone precision-agriculture work."
+        },
+        {
+          "title": "ZenaTech Closes 29th Drone as a Service Acquisition Adding Solar and Railroad Customers with Georgia-Based US Land Surveying Company Holding Licenses in 17 States",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/09/15/zenatech-closes-29th-drone-as-a-service-acquisition-adding-solar-and-railroad-customers-with-georgia-based-us-land-surveying-company-holding-licenses-in-17-states/",
+          "date": "2026-09-15",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Merritt Paul Land Surveying of Georgia, licensed in 17 states, adds solar and railroad customers."
+        },
+        {
+          "title": "ZenaTech Selected for Canada's Defence Drone Initiative Marketplace, Expanding Opportunities for ZenaDrone's AI-Powered Autonomous Drone Solutions",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/393261/zenatech-selected-for-canadas-defence-drone-initiative-marketplace-expanding-opportunities-for-zenadrones-ai-powered-autonomous-drone-solutions",
+          "date": "2026-09-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Qualified supplier status lets ZenaTech bid on Canadian defence drone requirements; it is not a contract award."
+        },
+        {
+          "title": "ZenaTech Selected for Canada's Defence Drone Initiative Marketplace, Expanding Opportunities for ZenaDrone's AI-Powered Autonomous Drone Solutions",
+          "outlet": "TechFinancials",
+          "url": "https://techfinancials.co.za/2026/09/18/zenatech-selected-for-canadas-defence-drone-initiative-marketplace-expanding-opportunities-for-zenadrones-ai-powered-autonomous-drone-solutions/",
+          "date": "2026-09-18",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "South African syndication of the Defence Drone Initiative release."
+        },
+        {
+          "title": "ZenaTech's ZenaDrone Advances Defense-Focused Quantum Navigation System for GPS-Denied Operations to Drone Testing Phase",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/pressreach-2026-9-24-zenatechs-zenadrone-advances-defense-focused-quantum-navigation-system-for-gps-denied-operations-to-drone-testing-phase",
+          "date": "2026-09-24",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Quantum navigation testing starts in Sharjah, UAE, on the IQ Nano indoor drone, before ZenaDrone 1000 field trials."
+        },
+        {
+          "title": "Quantum sensors offer a GPS alternative as battlefield jamming rises",
+          "outlet": "Quantum Zeitgeist",
+          "url": "https://quantumzeitgeist.com/zenatech-quantum-sensors-offer-gps-alternative/",
+          "date": "2026-09-25",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Places ZenaDrone's quantum navigation work in the wider push for GPS alternatives under jamming."
+        },
+        {
+          "title": "ZenaDrone Adds a Quantum Backup for Drones When GPS Fails",
+          "outlet": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/10/01/zenadrone-quantum-backup-drone/",
+          "date": "2026-10-01",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Defense press on the staged quantum navigation tests; no performance data has been published."
+        },
+        {
+          "title": "ZenaTech Advances ZenaDrone 2000 Heavy-Lift Interceptor Toward Flight Testing for Counter-UAS and Maritime Defense",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/399233/zenatech-advances-zenadrone-2000-heavy-lift-interceptor-toward-flight-testing-for-counter-uas-and-maritime-defense",
+          "date": "2026-10-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "First full prototype under construction in Sharjah, UAE; flight testing now expected in Q1 2027."
+        },
+        {
+          "title": "ZenaTech's New Autonomous Interceptor Bound for Maiden Flight in 2027",
+          "outlet": "The Defense Post",
+          "url": "https://thedefensepost.com/2026/10/19/zenatech-autonomous-interceptor-flight/",
+          "date": "2026-10-19",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Prototype under assembly in the UAE, with a first flight in early 2027: a slip from the late Q3 2026 test date given in May."
+        },
+        {
+          "title": "ZenaTech Unveils Its Proprietary AI Software Suite Designed to Accelerate Land Survey Delivery for Drone as a Service Commercial, Municipal and Infrastructure Clients",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/406333/zenatech-unveils-its-proprietary-ai-software-suite-designed-to-accelerate-land-survey-delivery-for-drone-as-a-service-commercial-municipal-and-infrastructure-clients",
+          "date": "2026-10-22",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "AI software suite meant to speed land-survey delivery for Drone as a Service clients."
+        },
+        {
+          "title": "ZenaTech Anticipates Faster Survey Delivery and Increased Capacity with AI and Drone Automation",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/10/29/zenatech-anticipates-faster-survey-delivery-and-increased-capacity-with-ai-and-drone-automation/",
+          "date": "2026-10-29",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Company estimate of more than 25 eight-hour field days saved per 100-acre survey; internal figures, not independently verified."
         }
       ],
       "dataPages": [
@@ -1032,11 +1505,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "url": "https://dronelife.com/tag/zenadrone/"
         },
         {
-          "label": "P-1 interceptor flight testing",
-          "outlet": "Defense Advancement",
-          "url": "https://www.defenseadvancement.com/news/flight-testing-begins-for-low-cost-interceptor-p-1-counter-drone-platform/"
-        },
-        {
           "label": "ZenaDrone maritime defense patent filing",
           "outlet": "Quantisnow",
           "url": "https://quantisnow.com/insight/zenatechs-zenadrone-announces-the-filing-of-a-patent-for-its-6443632"
@@ -1046,11 +1514,11 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     {
       "id": "competitors",
       "label": "Competitors",
-      "headline": "Ondas gains on an FAA waiver as Red Cat resets after Gauntlet II",
-      "summary": "Ondas leads December coverage on Cyberhawk's four-drones-per-pilot waiver and a Pentagon drone push. Red Cat's withdrawn 2026 revenue target after Gauntlet II is still the main negative story.",
+      "headline": "Record drone sales, then a Gauntlet II sell-off",
+      "summary": "Six months of peer coverage: record Q2 results at Ondas, Red Cat, Unusual Machines and Kratos, and big deals (Ondas–DZYNE, Axon–Skydio, Anduril's Arsenal-2 shipyard). In November, Red Cat pulled its 2026 target after Gauntlet II and drone stocks sold off; December brought gains on an FAA waiver and Pentagon drone funding.",
       "reach": {
-        "value": 5000000,
-        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "value": 12000000,
+        "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
         "sources": [
           {
             "label": "Yahoo Finance audience (Similarweb)",
@@ -1067,8 +1535,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         ]
       },
       "socialEcho": {
-        "value": 1200,
-        "note": "Approximate posts, replies and reposts about the ten competitors on X, Stocktwits and Reddit.",
+        "value": 3600,
+        "note": "Rough six-month estimate of posts, replies and reposts about the ten competitors on X, Stocktwits and Reddit, scaled from the 60-day count.",
         "sources": [
           {
             "label": "ONDS social sentiment (LunarCrush)",
@@ -1088,38 +1556,38 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         "positive": [
           "FAA waiver",
           "BVLOS",
-          "rallied",
+          "record",
           "production contract",
           "follow-on",
           "Army Agreement",
-          "milestone",
-          "expanding production",
-          "collaboration",
-          "defense sales"
+          "outpace",
+          "bounce back",
+          "acquire",
+          "rally"
         ],
         "neutral": [
           "Pentagon",
           "Gauntlet II",
           "Cyberhawk",
-          "Section 232",
+          "DZYNE",
+          "shareholder letter",
           "tariff",
-          "interim",
-          "shareholder update",
-          "Ghost-X",
+          "LOCUST",
+          "Valkyrie",
           "counter-drone",
-          "Abrams"
+          "interim"
         ],
         "negative": [
           "withdraws",
           "pulled guidance",
-          "revenue miss",
           "plunges",
           "tumbles",
-          "lost its guidance",
-          "target cut",
-          "Gauntlet II miss",
-          "more slowly",
-          "down about 48%"
+          "drops",
+          "target cuts",
+          "wider-than-expected",
+          "sell-off",
+          "losing streak",
+          "down 13.7%"
         ]
       },
       "companies": [
@@ -1203,11 +1671,34 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-stock-rises-cyberhawk-wins-164110057.html"
         },
         {
-          "title": "Drone stocks rally as the Pentagon lines up about US$12B for drones",
-          "date": "2026-12-17",
-          "outlet": "24/7 Wall St.",
+          "title": "Ondas agrees to buy DZYNE for US$875.8M and lifts its 2026 revenue target",
+          "date": "2026-07-06",
+          "outlet": "Inside Unmanned Systems",
           "sentiment": "positive",
-          "url": "https://247wallst.com/investing/2026/12/17/now-were-moving-in-weeks-says-war-secretary-pete-hegseth-ondas-just-rose-5-as-the-pentagon-lines-up-12-billion-for-drones/"
+          "url": "https://insideunmannedsystems.com/ondas-to-acquire-dzyne-technologies-for-875-8-million-forming-ondas-sentinel-autonomous-defense-division/"
+        },
+        {
+          "title": "Ondas posts record Q2 revenue of US$83.8M, then shares drop 7%",
+          "date": "2026-08-13",
+          "outlet": "24/7 Wall St.",
+          "sentiment": "negative",
+          "url": "https://247wallst.com/investing/2026/08/13/ondas-drops-7-after-earnings-is-their-post-earnings-drop-impacting-other-drone-stocks/"
+        },
+        {
+          "title": "Axon invests US$1.2B in Skydio and takes over public-safety distribution",
+          "date": "2026-11-05",
+          "approxDate": true,
+          "outlet": "UAV Coach",
+          "sentiment": "positive",
+          "url": "https://uavcoach.com/axon-skydio-investment/"
+        },
+        {
+          "title": "Anduril and the Navy plan the US$6.6B Arsenal-2 submarine yard in Maryland",
+          "date": "2026-10-07",
+          "approxDate": true,
+          "outlet": "The Maritime Executive",
+          "sentiment": "positive",
+          "url": "https://maritime-executive.com/article/anduril-and-us-navy-invest-6-6b-for-new-submarine-manufacturing-yard"
         },
         {
           "title": "Red Cat faces a securities lawsuit after its stock drop and withdrawn 2026 guidance",
@@ -1215,13 +1706,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
           "outlet": "NewsBreak (TipRanks)",
           "sentiment": "negative",
           "url": "https://www.newsbreak.com/tipranks-336537182/5065742133349-red-cat-holdings-faces-securities-lawsuit-after-32-stock-drop-and-withdrawn-2026-guidance"
-        },
-        {
-          "title": "Kratos wins an approximately US$70M air defense production contract",
-          "date": "2026-12-10",
-          "outlet": "ASDNews",
-          "sentiment": "positive",
-          "url": "https://asdnews.com/news/defense/2026/12/10/kratos-receives-approximate-70m-air-defense-system-single-award-production-contract"
         }
       ],
       "coverage": [
@@ -1587,6 +2071,492 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
             "DPRO"
           ],
           "summary": "Defense sales across multiple Light Infantry Divisions for its Heavy Lift and Commander 3XL platforms."
+        },
+        {
+          "title": "Ondas to Acquire DZYNE Technologies for $875.8 Million, Forming Ondas Sentinel Autonomous Defense Division",
+          "outlet": "Inside Unmanned Systems",
+          "url": "https://insideunmannedsystems.com/ondas-to-acquire-dzyne-technologies-for-875-8-million-forming-ondas-sentinel-autonomous-defense-division/",
+          "date": "2026-07-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "US$200M in cash plus about 85M shares; DZYNE is projected at about US$191M of 2026 revenue. Ondas raised its 2026 revenue target to at least US$525M.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Ondas to Buy Military Drone Maker DZYNE for $875.8 Million",
+          "outlet": "Bloomberg Law",
+          "url": "https://news.bloomberglaw.com/private-equity/ondas-to-buy-autonomous-aircraft-maker-dzyne-for-875-8-million",
+          "date": "2026-07-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Wire report on the cash-and-stock DZYNE deal.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Kratos Reports Second Quarter 2026 Financial Results",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/gnwcq-2026-8-4-kratos-reports-second-quarter-2026-financial-results",
+          "date": "2026-08-04",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Revenue US$458.8M, up 30.5%; Unmanned Systems grew on Valkyrie work; full-year organic growth outlook raised.",
+          "companies": [
+            "KTOS"
+          ]
+        },
+        {
+          "title": "KTOS Stock Jumps Overnight On 30% Q2 Revenue Growth: CEO Sees 'Hypersonic Arms Race' Ahead",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/ktos-stock-jumps-overnight-on-q2-revenue-growth-ceo-sees-hypersonic-arms-race-ahead/cZo4BB3RJ4n",
+          "date": "2026-08-05",
+          "approxDate": true,
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Retail-focused recap of the Kratos Q2 beat.",
+          "companies": [
+            "KTOS"
+          ]
+        },
+        {
+          "title": "Kratos Defense Q2 Earnings and Revenues Outpace Estimates",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/2968831/kratos-defense-q2-earnings-and-revenues-outpace-estimates",
+          "date": "2026-08-05",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Adjusted EPS of US$0.21 beat the consensus estimate.",
+          "companies": [
+            "KTOS"
+          ]
+        },
+        {
+          "title": "Red Cat Reports Q2 2026 Revenue Growth of 527% Y/Y; Q2 Gross Margins Increase 39% vs Q2 2025; Gross Margins Increased 27% Sequentially from Q1 2026",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/379053/red-cat-reports-q2-2026-revenue-growth-of-527-yy-q2-gross-margins-increase-39-vs-q2-2025-gross-margins-increased-27-sequentially-from-q1-2026",
+          "date": "2026-08-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Q2 revenue US$20.2M, up 527%; it reaffirmed the US$150–180M 2026 target it later withdrew.",
+          "companies": [
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Unusual Machines Second Quarter 2026 Shareholder Letter",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/accwirecq-2026-8-6-unusual-machines-second-quarter-2026-shareholder-letter",
+          "date": "2026-08-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Q2 revenue US$16.7M, up 687%; the largest customer was about 42% of revenue; about US$229.6M in cash.",
+          "companies": [
+            "UMAC"
+          ]
+        },
+        {
+          "title": "Unusual Machines Q2 Earnings Call Highlights",
+          "outlet": "Nasdaq.com",
+          "url": "https://www.nasdaq.com/articles/unusual-machines-q2-earnings-call-highlights",
+          "date": "2026-08-06",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Internal targets of US$12–14M for Q3 and US$25M for Q4, tied to Drone Dominance demand.",
+          "companies": [
+            "UMAC"
+          ]
+        },
+        {
+          "title": "Red Cat Q2 Earnings Call Highlights",
+          "outlet": "MarketBeat",
+          "url": "https://www.marketbeat.com/instant-alerts/red-cat-q2-earnings-call-highlights-2026-08-07/",
+          "date": "2026-08-07",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Management expected gross margin near 30% by late 2026; about US$325.6M in cash.",
+          "companies": [
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Ondas Posts Record Q2 2026 Revenue of $83.8 Million on Strong Bookings and Backlog Growth; Raises Full-Year Outlook",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/381760/ondas-posts-record-q2-2026-revenue-of-838-million-on-strong-bookings-and-backlog-growth-raises-full-year-outlook",
+          "date": "2026-08-13",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Record Q2 revenue of US$83.8M; 2026 target raised to US$525–550M; about US$1.4B in cash and investments.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Ondas Drops 7% After Earnings. Is Their Post-Earnings Drop Impacting Other Drone Stocks?",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/08/13/ondas-drops-7-after-earnings-is-their-post-earnings-drop-impacting-other-drone-stocks/",
+          "date": "2026-08-13",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Shares fell after results despite record revenue.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Ondas Posts Wider-Than-Expected Q2 Loss, Delivers Solid Revenue Growth",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/2975120/ondas-posts-wider-than-expected-q2-loss-delivers-solid-revenue-growth",
+          "date": "2026-08-14",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "GAAP net loss of US$89.7M versus US$10.8M a year earlier.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Red Cat: Big Order Promises Intact",
+          "outlet": "Seeking Alpha",
+          "url": "https://seekingalpha.com/article/4937145-red-cat-big-order-promises-intact",
+          "date": "2026-08-16",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "summary": "Contributor view that the market has grown hesitant to buy into Red Cat's order claims.",
+          "companies": [
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Drone Stocks See Limited Losses Tuesday During Nasdaq Sell-Off: Red Cat, Ondas Flat While AeroVironment Tumbles",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/08/18/drone-stocks-see-limited-losses-tuesday-during-nasdaq-sell-off-red-cat-ondas-flat-while-aerovironment-tumbles/",
+          "date": "2026-08-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "AeroVironment fell after a roughly 27% one-month run; Red Cat and Ondas held flat.",
+          "companies": [
+            "AVAV",
+            "RCAT",
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Safe Pro Awarded Subcontract for Artificial Intelligence Powered Demining Software Under US Department of State Program",
+          "outlet": "National Law Review",
+          "url": "https://natlawreview.com/press-releases/safe-pro-awarded-subcontract-artificial-intelligence-powered-demining-0",
+          "date": "2026-08-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "About US$180K State Department subcontract for AI threat mapping in Ukraine.",
+          "companies": [
+            "SPAI"
+          ]
+        },
+        {
+          "title": "Kratos (KTOS) Down 13.7% Since Last Earnings Report: Can It Rebound?",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/2984580/kratos-ktos-down-137-since-last-earnings-report-can-it-rebound",
+          "date": "2026-09-03",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Shares lost about 13.7% in the month after the Q2 beat.",
+          "companies": [
+            "KTOS"
+          ]
+        },
+        {
+          "title": "AeroVironment Announces Fiscal 2027 First Quarter Results",
+          "outlet": "Morningstar",
+          "url": "https://www.morningstar.com/news/business-wire/20260910537472/aerovironment-announces-fiscal-2027-first-quarter-results",
+          "date": "2026-09-09",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Revenue US$480.5M, up 6%; record US$1.5B funded backlog; full-year guidance held at US$2.125–2.225B.",
+          "companies": [
+            "AVAV"
+          ]
+        },
+        {
+          "title": "AVAV Q1 Earnings Call Centers on LOCUST Scale-Up, Second-Half Ramp-Up",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/2987730/avav-q1-earnings-call-centers-on-locust-scale-up-second-half-ramp-up",
+          "date": "2026-09-10",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Management sees LOCUST directed energy passing US$500M a year and expects negative free cash flow in fiscal 2027.",
+          "companies": [
+            "AVAV"
+          ]
+        },
+        {
+          "title": "Draganfly Selected by Government of Canada to Supply Low-Cost Tactical ISR UAS to the Canadian Armed Forces",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/391211/draganfly-selected-by-government-of-canada-to-supply-low-cost-tactical-isr-uas-to-the-canadian-armed-forces",
+          "date": "2026-09-11",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Five-year contract: 100 tactical ISR drones firm, with options for up to 4,900 more (about C$24.25M if fully exercised).",
+          "companies": [
+            "DPRO"
+          ]
+        },
+        {
+          "title": "EagleNXT Provides Update on American-Made Drone and Sensor Shipments from US Headquarters in Allen, Texas",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/394192/eaglenxt-provides-update-on-american-made-drone-and-sensor-shipments-from-us-headquarters-in-allen-texas",
+          "date": "2026-09-22",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "The Allen, Texas site is now the North American hub for eBee VISION, MicaSense sensors and ThirdEye USA counter-drone assembly.",
+          "companies": [
+            "UAVS"
+          ]
+        },
+        {
+          "title": "Skydio Unveils Its First Fixed-Wing Drone, Caught Mid-Air by a Robotic Dock",
+          "outlet": "UAV Coach",
+          "url": "https://uavcoach.com/skydio-ascend-f10/",
+          "date": "2026-09-24",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "The F10 Lightrunner fixed-wing drone and its dock were shown at Skydio's Ascend conference.",
+          "companies": [
+            "SKYDIO"
+          ]
+        },
+        {
+          "title": "Skydio, Largest US Drone Maker, Increases Focus On Physical Security",
+          "outlet": "IPVM",
+          "url": "https://ipvm.com/reports/skydio-physical-security",
+          "date": "2026-09-24",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Security-industry report on Skydio's push into physical security.",
+          "companies": [
+            "SKYDIO"
+          ]
+        },
+        {
+          "title": "Anduril and US Navy Invest $6.6B for New Submarine Manufacturing Yard",
+          "outlet": "The Maritime Executive",
+          "url": "https://maritime-executive.com/article/anduril-and-us-navy-invest-6-6b-for-new-submarine-manufacturing-yard",
+          "date": "2026-10-07",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Arsenal-2 at Sparrows Point, Maryland: US$3.7B from Anduril plus a Navy contract of up to US$2.9B for Virginia-class submarine parts.",
+          "companies": [
+            "ANDURIL"
+          ]
+        },
+        {
+          "title": "Anduril plans $3.7 billion Maryland shipyard for submarine production",
+          "outlet": "WorkBoat",
+          "url": "https://www.workboat.com/anduril-plans-3-7-billion-maryland-shipyard-for-submarine-production",
+          "date": "2026-10-07",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Trade-press report on the Arsenal-2 shipyard plan.",
+          "companies": [
+            "ANDURIL"
+          ]
+        },
+        {
+          "title": "Safe Pro Awarded New AI Subcontract and Launches SPAI Ground Truth for Next-Gen Ground Intelligence",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/400314/safe-pro-awarded-new-ai-subcontract-and-launches-spai-ground-truth-for-next-gen-ground-intelligence",
+          "date": "2026-10-08",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "New AI subcontract, plus SPAI Ground Truth combining air and ground AI models built on 3.1M+ drone images from Ukraine.",
+          "companies": [
+            "SPAI"
+          ]
+        },
+        {
+          "title": "Red Cat Unveils New Long-Endurance Military Drone, Forms New Division – Retail Believes RCAT Stock Is A Long-Term Play",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/red-cat-unveils-new-long-endurance-military-drone-forms-new-division/cZxIQtMRB8e",
+          "date": "2026-10",
+          "approxDate": true,
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "A new long-endurance military drone and a new division, with retail traders upbeat.",
+          "companies": [
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Unusual Machines Third Quarter 2026 Shareholder Letter",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/417591/unusual-machines-third-quarter-2026-shareholder-letter",
+          "date": "2026-11-05",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Q3 revenue US$13.9M, up 551% year over year but down 17% from Q2, while US motor capacity expands.",
+          "companies": [
+            "UMAC"
+          ]
+        },
+        {
+          "title": "Axon Invests $1.2 Billion in Skydio and Takes Over Public-Safety Distribution",
+          "outlet": "UAV Coach",
+          "url": "https://uavcoach.com/axon-skydio-investment/",
+          "date": "2026-11-05",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Cash-and-stock deal lifts Axon's stake to about 37%; Axon becomes Skydio's exclusive US and Canada public-safety distributor.",
+          "companies": [
+            "SKYDIO"
+          ]
+        },
+        {
+          "title": "Axon to Invest $1.2B in Skydio, Gain Exclusive Public Safety Distribution Rights",
+          "outlet": "SecurityInfoWatch",
+          "url": "https://www.securityinfowatch.com/perimeter-security/robotics/unmanned-aerial-vehicles-drones/contact/55417131/axon-to-invest-12b-in-skydio-gain-exclusive-public-safety-distribution-rights",
+          "date": "2026-11-06",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Security trade coverage of the Axon deal; closing expected between Q4 2026 and Q1 2027.",
+          "companies": [
+            "SKYDIO"
+          ]
+        },
+        {
+          "title": "Ondas Stock Falls Over 4% Amid Four Analyst Target Cuts Despite Record Revenue",
+          "outlet": "The Crypto Basic",
+          "url": "https://thecryptobasic.com/2026/11/16/ondas-stock-falls-over-4-amid-four-analyst-target-cuts-despite-record-revenue/",
+          "date": "2026-11-16",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Needham and Lake Street cut targets to US$14 and Northland to US$13, even as Ondas lifted its 2026 revenue target to at least US$550M.",
+          "companies": [
+            "ONDS"
+          ]
+        },
+        {
+          "title": "Unusual Machines Drops 11% Despite Oppenheimer's $30 Target; Ondas Retreats 7%, Red Cat Falls 4%",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/20/unusual-machines-drops-11-despite-oppenheimers-30-target-ondas-retreats-7-red-cat-falls-4/",
+          "date": "2026-11-20",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Drone names fell together despite a new US$30 Unusual Machines target from Oppenheimer.",
+          "companies": [
+            "UMAC",
+            "ONDS",
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Unusual Machines Surges 10% as Drone Stocks Bounce Back With the Market; Ondas Rallies 9%, Red Cat Jumps 8%",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/23/unusual-machines-surges-10-as-drone-stocks-bounce-back-with-the-market-ondas-rallies-9-red-cat-jumps-8/",
+          "date": "2026-11-23",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Relief rally across drone stocks after the mid-November slide.",
+          "companies": [
+            "UMAC",
+            "ONDS",
+            "RCAT"
+          ]
+        },
+        {
+          "title": "Ondas Rises 4% as It Tries to Snap a Three-Week Losing Streak; Unusual Machines Gains 2%, Red Cat Ticks Up",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/27/ondas-rises-4-as-it-tries-to-snap-a-three-week-losing-streak-unusual-machines-gains-2-red-cat-ticks-up/",
+          "date": "2026-11-27",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Ondas tried to end a three-week losing streak; Unusual Machines and Red Cat edged up.",
+          "companies": [
+            "ONDS",
+            "UMAC",
+            "RCAT"
+          ]
         }
       ],
       "dataPages": [
@@ -1674,6 +2644,7 @@ const fmtDate = (s, year = true) => {
   if (!d) return `${MON[m - 1]} ${y}`;
   return year ? `${MON[m - 1]} ${d}, ${y}` : `${MON[m - 1]} ${d}`;
 };
+const winLabel = days => days >= 28 ? `${Math.round(days / 30.44)} months` : `${days} days`;
 const dateTxt = (it, year = true) => it.date ? `${it.approxDate ? '≈ ' : ''}${fmtDate(it.date, year)}` : 'Date not confirmed';
 const fmtUpdated = iso => {
   const d = new Date(iso);
@@ -1721,8 +2692,15 @@ function stats(tab) {
   const trend = [...Array(7)].map((_, k) => { const d = shift(end, k - 6); return {d, n: on(d)}; });
   const cur = trend.reduce((a, t) => a + t.n, 0);
   const prev = [...Array(7)].reduce((a, _, k) => a + on(shift(end, k - 13)), 0);
+  /* 7-day weeks ending on the update day, oldest first */
+  const nw = Math.max(1, Math.floor(win / 7));
+  const weeks = [...Array(nw)].map((_, k) => {
+    const to = shift(end, -7 * (nw - 1 - k)), from = shift(to, -6);
+    return {from, to, n: items.filter(i => (i.date || '').length === 10 && i.date >= from && i.date <= to).length};
+  });
+  const monthOnly = items.filter(i => (i.date || '').length !== 10).length;
   const group = (key, defs) => { const c = defs.map(([k]) => items.filter(i => i[key] === k).length), p = shares(c); return defs.map(([k, l], i) => ({k, l, n: c[i], p: p[i], i})); };
-  return {start, end, win, items, trend, cur, prev,
+  return {start, end, win, items, trend, cur, prev, weeks, monthOnly,
     platform: group('platform', PLATFORMS), country: group('country', COUNTRIES), sentiment: group('sentiment', SENTS),
     pr: items.filter(i => i.kind === 'press-release').length};
 }
@@ -1733,6 +2711,7 @@ function matches(it, f) {
     case 'kw': return `${it.title} ${it.summary}`.toLowerCase().includes(f.value.toLowerCase());
     case 'company': return (it.companies || []).includes(f.value);
     case 'date': return it.date === f.value;
+    case 'week': return (it.date || '').length === 10 && it.date >= f.value && it.date <= shift(f.value, 6);
     case 'recent': return (it.date || '').length === 10 && it.date >= S.trend[0].d && it.date <= S.end;
     default: return it[f.type] === f.value;
   }
@@ -1742,6 +2721,7 @@ function filterLabel(type, value) {
   switch (type) {
     case 'kw': return `Keyword: “${value}”`;
     case 'date': return `${weekday(value)} ${fmtDate(value, false)}`;
+    case 'week': return `Week of ${fmtDate(value, false)} – ${fmtDate(shift(value, 6), false)}`;
     case 'recent': return 'Last 7 days';
     case 'company': return (tab.companies || []).find(c => c.id === value)?.name || value;
     case 'sentiment': return `Sentiment: ${L[value] || value}`;
@@ -1774,7 +2754,7 @@ function intro(tab) {
   return `<section class="intro">
     <h1>${esc(tab.headline || tab.label)}</h1>
     ${tab.summary ? `<p class="lede">${esc(tab.summary)}</p>` : ''}
-    <p class="window">${esc(tab.label)} · coverage window ${fmtDate(S.start)} – ${fmtDate(S.end)} (${S.win} days) · all figures approximate</p>
+    <p class="window">${esc(tab.label)} · coverage window ${fmtDate(S.start)} – ${fmtDate(S.end)} (${winLabel(S.win)}) · all figures approximate</p>
   </section>`;
 }
 
@@ -1785,7 +2765,7 @@ function kpis(tab) {
   const srcs = m => (m?.sources || []).map(s => link(s.url, esc(s.label))).join('');
   const card = (cls, title, v, note, src, aria) => `<div class="kpi ${cls}"><h2>${title}</h2><div class="v"${aria ? ` aria-label="${esc(aria)}"` : ''}>${v}</div><p class="note">${note}</p><div class="src">${src}</div></div>`;
   return `<section class="kpis" aria-label="Key metrics">
-    ${card('hero', 'Total mentions', S.items.length, `Items in the coverage list, last ${S.win} days`, `<button class="linkbtn" type="button" data-act="list">See all ${S.items.length} items</button>`)}
+    ${card('hero', 'Total mentions', S.items.length, `Items in the coverage list, last ${winLabel(S.win)}`, `<button class="linkbtn" type="button" data-act="list">See all ${S.items.length} items</button>`)}
     ${card('', 'Total reach (approx.)', tab.reach ? '≈ ' + compact(tab.reach.value) : 'n/a', esc(tab.reach?.note || ''), srcs(tab.reach))}
     ${card('', 'Social media echo (approx.)', tab.socialEcho ? '≈ ' + compact(tab.socialEcho.value) : 'n/a', esc(tab.socialEcho?.note || ''), srcs(tab.socialEcho))}
     ${card('', 'Trend, 7 days', tv, `${plural(S.cur, 'mention')} in the last 7 days vs ${S.prev} in the 7 days before`, `<button class="linkbtn" type="button" data-f="recent|7">See this week's items</button>`, `Trend ${dir}${pct === null ? '' : ' ' + Math.abs(pct) + ' percent'}`)}
@@ -1805,6 +2785,29 @@ function trendChart() {
     <div class="plot">${ticks.map(v => `<div class="gl" style="bottom:${v / top * 100}%"><span>${v}</span></div>`).join('')}<div class="cols">${cols}</div></div>
     <div class="xl" aria-hidden="true">${S.trend.map(t => `<span><span>${weekday(t.d)}</span><span>${Number(t.d.slice(8))}</span></span>`).join('')}</div>
     <p class="from">Source: dated items in the <button class="linkbtn" type="button" data-act="list">coverage list</button>.</p>
+  </figure>`;
+}
+
+function weekChart() {
+  const W = S.weeks, n = W.length;
+  const max = Math.max(0, ...W.map(w => w.n)), top = Math.max(2, Math.ceil(max / 2) * 2);
+  const ticks = [0, top / 2, top];
+  const peak = W.findIndex(w => w.n === max);
+  const span = w => `${fmtDate(w.from, false)} – ${fmtDate(w.to, false)}`;
+  const cols = W.map((w, i) => {
+    const label = `Week of ${span(w)}: ${plural(w.n, 'mention')}`;
+    return `<button class="col" type="button" data-f="week|${w.from}" data-tip="${esc(label)}" aria-label="${esc(label)}"><span class="cap">${w.n && (i === n - 1 || i === peak) ? w.n : ''}</span><span class="b" style="height:${w.n / top * 100}%"></span></button>`;
+  }).join('');
+  /* label the first week that ends in each new month; the oldest column only if the next label is 3+ columns away */
+  const starts = W.map((w, i) => i > 0 && w.to.slice(0, 7) !== W[i - 1].to.slice(0, 7));
+  const firstStart = starts.indexOf(true);
+  const xl = W.map((w, i) => starts[i] || (i === 0 && (firstStart < 0 || firstStart >= 3)) ? `<span>${MON[Number(w.to.slice(5, 7)) - 1]}</span>` : '<span></span>').join('');
+  const note = S.monthOnly ? ` ${plural(S.monthOnly, 'item')} dated by month only ${S.monthOnly === 1 ? 'is' : 'are'} counted in the totals but not plotted.` : '';
+  return `<figure class="fig wk" style="--n:${n}">
+    <figcaption><h3>Mentions by week, last ${winLabel(S.win)}</h3><p>Items per 7-day week, the last week ending on the update day. Select a week to list its items.</p></figcaption>
+    <div class="plot">${ticks.map(v => `<div class="gl" style="bottom:${v / top * 100}%"><span>${v}</span></div>`).join('')}<div class="cols">${cols}</div></div>
+    <div class="xl" aria-hidden="true">${xl}</div>
+    <p class="from">Source: dated items in the <button class="linkbtn" type="button" data-act="list">coverage list</button>.${note}</p>
   </figure>`;
 }
 
@@ -1834,6 +2837,7 @@ function tables() {
   const t = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const g = arr => arr.map(x => [x.l, x.n, x.p + '%']);
   return `<details><summary>Show the chart data as tables</summary><div class="tables">
+    ${t('Mentions by week', ['Week', 'Mentions'], S.weeks.map(w => [`${fmtDate(w.from, false)} – ${fmtDate(w.to, false)}`, w.n]))}
     ${t('Mentions by day', ['Day', 'Mentions'], S.trend.map(x => [`${weekday(x.d)} ${fmtDate(x.d, false)}`, x.n]))}
     ${t('Sentiment', ['Tone', 'Items', 'Share'], g(S.sentiment))}
     ${t('Platform', ['Platform', 'Items', 'Share'], g(S.platform))}
@@ -1922,6 +2926,7 @@ function renderView() {
   tabsNav();
   view.innerHTML = [
     intro(tab), kpis(tab),
+    `<section class="sec">${weekChart()}</section>`,
     `<section class="sec"><div class="two">${trendChart()}${sentimentChart()}</div></section>`,
     `<section class="sec"><div class="two">${segChart('Mentions by platform', 'Where the items appeared.', S.platform, 'platform', 'Source: each item is tagged in the coverage list.')}${segChart('Coverage by country', "By the outlet's headquarters (approximate).", S.country, 'country', 'Source: each item is tagged in the coverage list.')}</div>${tables()}</section>`,
     keywords(tab),

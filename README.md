@@ -13,11 +13,12 @@ Password: `Toronto` (case-sensitive). Deep links: `index.html#investment`, `#dro
 
 ## How the numbers stay verifiable
 
-On each tab, **Total mentions, the 7-day trend chart, the trend arrow, sentiment %, platform split and country split are all computed in the browser from that tab's `coverage` list.** Each item carries its own date, platform, country, sentiment and type tags. Click any bar, segment, column or keyword chip to filter the list to exactly the items behind it.
+On each tab, **Total mentions, the weekly chart, the 7-day trend chart, the trend arrow, sentiment %, platform split and country split are all computed in the browser from that tab's `coverage` list.** Each item carries its own date, platform, country, sentiment and type tags. Click any bar, segment, column or keyword chip to filter the list to exactly the items behind it.
 
 Only **Reach** and **Social media echo** are free-standing estimates. Each carries its own source links, and both are labelled "approx." on screen.
 
-- **Window:** `meta.windowDays` (60 days) ending on `meta.lastUpdated`, in Eastern time. Items outside the window are still listed but marked "not counted".
+- **Window:** `meta.windowDays` (182 days: 26 weeks, about 6 months) ending on `meta.lastUpdated`, in Eastern time. Items outside the window are still listed but marked "not counted". Older weeks may be under-counted, because free search surfaces fewer older items.
+- **Weekly chart:** items per 7-day week across the window, the last week ending on the update day. Items with a month-only date count in the totals but are not plotted.
 - **Trend:** the last 7 days compared with the 7 days before.
 - **Keyword chips:** a chip matches an item when its text appears in the item's title or summary. The refresh script warns about any chip that matches nothing.
 - **Company-owned links are never shown.** Domains such as zenatech.com and zenadrone.com, the competitors' own sites, and official ZenaTech social accounts are refused by the script (the refresh fails) and withheld by the page.
@@ -28,7 +29,7 @@ Each morning:
 
 1. Update `data.json`:
    - Add new third-party items to each tab's `coverage`, with tags.
-   - Drop items older than the window, or leave them (they won't be counted).
+   - Drop items older than the 26-week window, so the page always shows a rolling 6 months.
    - Update `reach.value` and `socialEcho.value` and their sources.
    - Refresh `keywords` (up to 10 per tone), `facts`, `contracts`, `keyStories`, and the tab `headline` and `summary`.
 2. Run:
