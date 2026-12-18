@@ -2,6 +2,8 @@
 
 A password-protected, single-file dashboard for third-party coverage of ZenaTech (investment), ZenaDrone / Drone as a Service, and ten drone competitors.
 
+**Live page:** https://frzan-dev.github.io/zenatech-dashboard/ (served by GitHub Pages from the `main` branch; the daily refresh pushes here, so the page updates itself).
+
 | File | What it is |
 |---|---|
 | `index.html` | The whole dashboard: CSS, JS, password gate, and an embedded copy of the data. Works offline from a double-click. |
@@ -53,6 +55,7 @@ Use a **Recurrence** trigger: Frequency Day, at hour 7, minute 0, time zone *(UT
 
 ## Hosting
 
+- **GitHub Pages (current):** Settings → Pages → Deploy from a branch → `main`, `/ (root)`. The empty `.nojekyll` file tells Pages to serve the files as they are. This repo is public, so everything in it, the password and the data included, can be read on github.com.
 - **Any static host** (Azure Static Web Apps, GitHub Pages, an internal web server): upload `index.html` and `data.json` together.
 - **SharePoint Online** usually downloads `.html` files instead of displaying them, unless custom scripts are allowed on the site, which most tenants block. The reliable route is to host the files on a static host and put them on a SharePoint page with the **Embed** web part. The host must be on the site's HTML Field Security allow list.
 - **Offline:** double-click `index.html`. It uses the embedded data.
