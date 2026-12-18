@@ -1,0 +1,15 @@
+# Dependencies and build/test output
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.log
+
+# Secrets and local settings
+.env
+.env.*
+.claude/settings.local.json
+
+# OS clutter
+.DS_Store
+Thumbs.db

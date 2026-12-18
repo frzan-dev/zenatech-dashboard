@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenaTech media monitor</title>
+<meta name="claude:search" content="A password-protected media-monitoring dashboard tracking third-party news, investor coverage and social chatter about ZenaTech, its ZenaDrone Drone as a Service business, and ten drone-industry competitors. Each tab shows mention counts, reach, a seven-day trend chart, sentiment bars, platform and country splits, keyword chips and a clickable list of source articles. White, figure-first layout with a yellow highlight on the key number; also called a press tracker or news sentiment dashboard.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#56616b,#9ca7b2);
+  --line:light-dark(#e3e7eb,#262d35);--axis:light-dark(#c2c8ce,#4a535d);--tint:light-dark(#f3f5f7,#171d24);
+  --slab:#ffd84a;--slab-ink:#101418;
+  --s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);
+  --pot:light-dark(#84b9f3,#1757ac);
+  --pos:var(--s1);--neu:light-dark(#a9b2bb,#5d6670);--neg:light-dark(#ec4647,#eb6263);
+  --warn:#fbb315;--err:light-dark(#b42318,#ff8a80);--focus:light-dark(#1757ac,#84b9f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--toph,48px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.muted{color:var(--muted)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ext{font-size:.85em;opacity:.65}
+
+/* header: always visible, top-right timestamp */
+.top{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;padding-block:10px}
+.brand{margin:0;font-weight:800;font-size:15px}
+.brand span{font-weight:500;color:var(--muted);font-size:13px;margin-left:8px}
+.updated{margin:0 0 0 auto;font-size:14px;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:flex-end;text-align:right}
+.stale{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.stale svg{flex:none}
+
+/* gate */
+.gate{min-height:calc(100vh - 60px);display:grid;place-items:center;padding-block:48px}
+.gate form{width:min(100%,460px);border-top:6px solid var(--ink);padding-top:24px}
+.gate h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 10px}
+.gate p{margin:0}
+label{display:block;font-weight:700;font-size:14px;margin:22px 0 6px}
+.pw-row{display:flex;gap:8px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--axis);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;flex:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--axis)}
+.err{color:var(--err);font-weight:600;margin-top:10px!important}
+
+/* tabs */
+.tabs{background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){.tabs{position:sticky;top:var(--toph,48px);z-index:5}}
+.tabs .scroll{display:flex;gap:4px}
+.tab{flex:none;display:inline-flex;align-items:center;min-height:50px;padding:0 14px;font-weight:700;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* intro + kpis */
+.intro{padding-block:clamp(26px,4vw,48px) 0;display:grid;gap:12px}
+.intro h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0;max-width:20ch;letter-spacing:-.01em}
+.lede{font-size:17px;max-width:68ch;margin:0}
+.window{font-size:14px;color:var(--muted);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:28px}
+.kpi{padding:16px 20px 20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.kpi:last-child{border-right:0}
+.kpi h2{font-size:14px;font-weight:700;margin:0;color:var(--muted)}
+.kpi .v{font-size:clamp(32px,3.4vw,42px);font-weight:800;line-height:1.05}
+.kpi .note{font-size:13px;color:var(--muted);margin:0}
+.kpi .src{font-size:13px;margin:auto 0 0;display:flex;flex-direction:column;gap:2px}
+.kpi.hero{background:var(--slab);color:var(--slab-ink);border-right:0}
+.kpi.hero h2,.kpi.hero .note{color:#3b3a33}
+.kpi.hero .v{font-size:clamp(48px,5vw,64px)}
+.linkbtn{background:none;border:0;padding:0;text-align:left;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px;cursor:pointer;font-size:13px;min-height:24px}
+.kpi .src a,.kpi .src .linkbtn{display:inline-flex;align-items:center;min-height:24px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2n){border-right:0}.kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* sections */
+.sec{padding-top:clamp(30px,4vw,52px)}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-top:1px solid var(--line);padding-top:16px;margin-bottom:18px}
+.sec-h h2{font-size:22px;line-height:1.2;margin:0}
+.sec-h p{margin:0;font-size:14px;color:var(--muted);max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,64px)}
+.fig{margin:0;display:flex;flex-direction:column;gap:10px}
+.fig figcaption h3{font-size:18px;margin:0}
+.fig figcaption p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.fig .from{font-size:13px;color:var(--muted);margin:0}
+
+/* column chart */
+.plot{position:relative;height:200px;margin:22px 0 0 30px}
+.gl{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.gl span{position:absolute;right:calc(100% + 8px);top:-10px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--axis)}
+.col{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;border-radius:6px 6px 0 0}
+.col:hover,.col.on{background:var(--tint)}
+.col .b{width:min(24px,55%);background:var(--s1);border-radius:4px 4px 0 0}
+.col .cap{font-size:13px;font-weight:800;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.xl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-left:30px;padding-top:6px;font-size:13px;color:var(--muted);text-align:center;line-height:1.25}
+.xl span{display:block}
+
+/* row bars */
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.5em;align-items:center;gap:12px;background:none;border:0;padding:6px 6px;border-radius:6px;text-align:left;cursor:pointer;min-height:48px}
+.row:hover,.row.on{background:var(--tint)}
+.rl{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rl small{font-weight:500;color:var(--muted);font-size:13px}
+.track{display:block;height:20px;position:relative}
+.fill{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--c,var(--s1))}
+.rv{font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.s-positive{--c:var(--pos)}.s-neutral{--c:var(--neu)}.s-negative{--c:var(--neg)}
+
+/* segmented bars */
+.seg{display:flex;gap:2px;height:28px;margin-top:6px}
+.part{border:0;border-radius:4px;color:#fff;font-size:13px;font-weight:800;text-align:left;padding:0 8px;white-space:nowrap;cursor:pointer;flex-basis:0}
+.part:hover,.part.on{filter:brightness(.88)}
+.c1{background:var(--s1)}.c2{background:var(--s2)}.c3{background:var(--s3)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+.legend li{display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+
+/* tables */
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+caption{text-align:left;font-weight:700;padding-bottom:4px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* keywords */
+.kw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.kw{grid-template-columns:minmax(0,1fr)}}
+.kw h3{font-size:16px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.kw h3 small{font-weight:500;font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.chip .n{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on .n{color:inherit}
+.chip.zero{opacity:.6}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));border-top:3px solid var(--ink);column-gap:24px}
+.fact{padding:14px 0 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.fact .fl{font-size:14px;font-weight:700;color:var(--muted)}
+.fact .fv{font-size:28px;font-weight:800;line-height:1.1}
+.fact p{margin:0;font-size:14px}
+.fact .fs{font-size:13px;color:var(--muted);margin-top:auto}
+.fact .fs a{color:var(--ink)}
+
+/* contracts + company board */
+.crow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.crow .cl b{display:block}
+.crow small,.brow small{display:block;font-size:13px;color:var(--muted)}
+.fill.potential{--c:var(--pot)}
+@media(max-width:620px){.crow{grid-template-columns:minmax(0,1fr) auto}.crow .cl{grid-column:1/-1}}
+.board{border-top:3px solid var(--ink)}
+.brow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,1.7fr);gap:6px 20px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.brow.head{font-size:13px;font-weight:700;color:var(--muted);padding-block:10px}
+.bname{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;padding:6px;border-radius:6px;cursor:pointer;text-align:left;min-height:48px;justify-content:center}
+.bname:hover,.bname.on{background:var(--tint)}
+.bname:disabled{cursor:default;background:none}
+.bbar{display:grid;grid-template-columns:minmax(0,1fr) 2.2em;gap:10px;align-items:center}
+.blatest a{font-weight:600}
+@media(max-width:760px){.brow{grid-template-columns:minmax(0,1fr)}.brow.head{display:none}.bname{padding-inline:0}}
+
+/* key stories */
+.stories{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));column-gap:40px}
+.story{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.story a{font-weight:700;font-size:17px;line-height:1.35}
+.story small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+
+/* coverage */
+.cov-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+.cov-bar input{max-width:360px}
+.pill{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 4px 0 14px;font-size:14px;font-weight:700;min-height:40px}
+.pill button{background:none;border:0;color:inherit;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:7em minmax(0,1fr);gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.item.out{opacity:.7}
+.when{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.item .t{margin:0;font-weight:700;font-size:16px;line-height:1.35}
+.item .sum{margin:4px 0 0;font-size:15px;max-width:80ch}
+.tags{margin:6px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.tags>span{display:inline-flex;align-items:center;gap:6px}
+.kind{border:1px solid var(--axis);border-radius:4px;padding:0 6px}
+.empty{padding:20px 0;color:var(--muted)}
+.dp-h{font-size:16px;margin:28px 0 8px}
+.dp{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px}
+.dp li{min-height:32px;display:flex;align-items:center}
+@media(max-width:560px){.item{grid-template-columns:minmax(0,1fr)}}
+
+/* footer, tooltip */
+.foot{margin-top:64px;border-top:3px solid var(--ink);padding-block:24px 48px;font-size:14px}
+.foot p{margin:0 0 8px;max-width:90ch}
+.foot .note{font-weight:700;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;line-height:1.35;padding:6px 10px;border-radius:6px;max-width:280px}
+@media(forced-colors:active){.part,.fill,.col .b,.dot,.sw{forced-color-adjust:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <p class="brand">ZenaTech media monitor<span>Third-party sources only</span></p>
+    <p class="updated"><span id="updated">Last updated: loading…</span><span id="stale" class="stale" hidden></span></p>
+  </div>
+</header>
+
+<main id="gate" class="gate wrap">
+  <form id="gate-form" novalidate>
+    <h1>Enter the access password</h1>
+    <p class="muted">This dashboard is restricted. Ask its owner for the password.</p>
+    <label for="pw">Password</label>
+    <div class="pw-row">
+      <input id="pw" name="pw" type="password" autocomplete="current-password" autofocus>
+      <button class="btn" type="submit">Unlock</button>
+    </div>
+    <p id="gate-err" class="err" role="alert" hidden>That password isn't right. It is case-sensitive.</p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <nav class="tabs" aria-label="Dashboard tabs"><div class="wrap scroll" id="tabs"></div></nav>
+  <main id="view" class="wrap" tabindex="-1"></main>
+  <footer class="foot">
+    <div class="wrap">
+      <p class="note" id="foot-note"></p>
+      <p class="muted" id="foot-method"></p>
+      <p class="muted" id="foot-origin"></p>
+      <details>
+        <summary>Load updated data (JSON)</summary>
+        <p class="muted">Paste an object shaped like data.json to preview it in this browser. Nothing is saved or sent anywhere.</p>
+        <label for="json-in">Dashboard data</label>
+        <textarea id="json-in" rows="8" spellcheck="false"></textarea>
+        <div class="btns">
+          <button class="btn" id="json-apply" type="button">Apply</button>
+          <button class="btn ghost" id="json-copy" type="button">Copy current JSON</button>
+          <span id="json-msg" role="status"></span>
+        </div>
+      </details>
+    </div>
+  </footer>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<!-- DASHBOARD_DATA:START -->
+<script type="application/json" id="dashboard-data">
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "ZenaTech media monitor",
+    "lastUpdated": "2026-12-18T11:45:00-05:00",
+    "windowDays": 60,
+    "refresh": "Daily at 7:00 AM Eastern",
+    "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
+    "method": "Mentions, platform, country, sentiment and the 7-day trend are counted from the coverage list on each tab, so every number traces to a clickable item. Reach and social echo are approximate estimates; their links let you check outlet audiences and social chatter yourself. Country is the outlet's headquarters (approximate). Sentiment is a per-item headline read, shown on every item."
+  },
+  "tabs": [
+    {
+      "id": "investment",
+      "label": "ZenaTech Investment",
+      "headline": "Revenue targets rise while ZENA trades under US$1",
+      "summary": "Coverage centres on the C$100M fiscal 2027 target, about C$20M of it already from signed contracts, and a C$40M+ fiscal 2026 estimate. Most items are syndicated company releases; the one critical thread is the Nasdaq bid-price notice.",
+      "reach": {
+        "value": 2100000,
+        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "sources": [
+          {
+            "label": "Finviz audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/finviz.com/"
+          },
+          {
+            "label": "Stocktwits audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/stocktwits.com/"
+          },
+          {
+            "label": "Investing.com audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/investing.com/"
+          }
+        ]
+      },
+      "socialEcho": {
+        "value": 450,
+        "note": "Approximate posts, replies and reposts about $ZENA on X, Stocktwits and Reddit.",
+        "sources": [
+          {
+            "label": "$ZENA on Stocktwits",
+            "url": "https://stocktwits.com/symbol/ZENA"
+          },
+          {
+            "label": "$ZENA on X (live search)",
+            "url": "https://x.com/search?q=%24ZENA&f=live"
+          },
+          {
+            "label": "ZenaTech on Reddit",
+            "url": "https://www.reddit.com/search/?q=ZenaTech"
+          }
+        ]
+      },
+      "keywords": {
+        "positive": [
+          "revenue target",
+          "more than triple",
+          "C$40M",
+          "signed contracts",
+          "backlog",
+          "EBITDA breakeven",
+          "AI-powered revenue",
+          "organic growth",
+          "drive growth",
+          "shares rose"
+        ],
+        "neutral": [
+          "fiscal 2027",
+          "preliminary",
+          "unaudited",
+          "forward-looking",
+          "non-IFRS",
+          "Drone as a Service",
+          "Nasdaq",
+          "C$70M",
+          "C$100M",
+          "SaaS"
+        ],
+        "negative": [
+          "bid price notice",
+          "deficiency",
+          "under US$1.00",
+          "cure period",
+          "reverse split",
+          "no assurance",
+          "not a guarantee",
+          "not IFRS revenue",
+          "deferred",
+          "timing is uncertain"
+        ]
+      },
+      "facts": {
+        "title": "Financial metrics",
+        "note": "Company figures as reported by third-party outlets. Targets are not guidance.",
+        "items": [
+          {
+            "label": "Share price vs Nasdaq minimum",
+            "value": "\u003c US$1.00",
+            "note": "Closing bid under $1.00 for 30 business days (Oct 21 – Dec 2). Cure deadline Jun 1, 2027.",
+            "outlet": "Kalkine Media",
+            "date": "2026-12-07",
+            "approxDate": true,
+            "url": "https://kalkine.com/news/announcements/zenatech-receives-nasdaq-bid-price-notice-rejects-reverse-split"
+          },
+          {
+            "label": "Day range, Dec 16",
+            "value": "US$0.34–0.38",
+            "note": "Quote-page snapshot. Check the live price before relying on it.",
+            "outlet": "6ix",
+            "date": "2026-12-16",
+            "url": "https://6ix.com/stock/nasdaq-zena/zenatech-inc"
+          },
+          {
+            "label": "FY2025 revenue (reported)",
+            "value": "C$12.9M",
+            "note": "Baseline for the fiscal 2026 estimate.",
+            "outlet": "Finviz",
+            "date": "2026-12-15",
+            "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue"
+          },
+          {
+            "label": "FY2026 revenue (preliminary)",
+            "value": "> C$40M",
+            "note": "Unaudited; more than triple fiscal 2025.",
+            "outlet": "Finviz",
+            "date": "2026-12-15",
+            "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue"
+          },
+          {
+            "label": "Drone as a Service share of H1 2026 revenue",
+            "value": "≈ 93%",
+            "note": "Shows how dependent revenue is on the acquired service firms.",
+            "outlet": "Finviz",
+            "date": "2026-12-15",
+            "url": "https://finviz.com/news/433803/zenatech-expects-2026-revenue-to-exceed-c40-million-as-drone-services-drive-growth"
+          },
+          {
+            "label": "FY2027 revenue target",
+            "value": "C$100M",
+            "note": "C$70M consolidated plus C$30M from AI-powered products. A target, not guidance.",
+            "outlet": "Investing.com",
+            "date": "2026-12-17",
+            "url": "https://www.investing.com/news/company-news/zenatech-targets-c100m-in-2027-revenue-with-ai-drone-push-93CH-5064060"
+          },
+          {
+            "label": "2027 revenue from signed contracts",
+            "value": "≈ C$20M",
+            "note": "About 20% of the target, from contracts signed as of Dec 16.",
+            "outlet": "Seeking Alpha",
+            "date": "2026-12-17",
+            "url": "https://seekingalpha.com/news/4683860-zenatech-says-signed-2027-contracts-cover-20-of-revenue-target"
+          },
+          {
+            "label": "Contracted backlog",
+            "value": "> C$20M",
+            "note": "Not IFRS revenue or cash; converts over weeks to months.",
+            "outlet": "Finviz",
+            "date": "2026-11-19",
+            "url": "https://finviz.com/news/425156/zenatech-announces-more-than-c20-million-in-contracted-revenue-backlog-demonstrating-organic-growth"
+          },
+          {
+            "label": "Adjusted EBITDA breakeven target",
+            "value": "2027",
+            "note": "Non-IFRS; may be deferred to fund acquisitions or new technology.",
+            "outlet": "Stocktwits",
+            "date": "2026-10-26",
+            "url": "https://stocktwits.com/news-articles/business/others/zena-tech-targets-adjusted-ebitda-breakeven-in-2027-following-425-first-half-revenue-growth/cZU3d4gRByu"
+          },
+          {
+            "label": "Analyst consensus",
+            "value": "2 Buy · US$4.47",
+            "note": "Average target from Maxim (US$5) and Litchfield Hills (US$4), set June 2026. May be stale.",
+            "outlet": "Investing.com",
+            "date": "",
+            "url": "https://www.investing.com/equities/zenatech-inc-consensus-estimates"
+          }
+        ]
+      },
+      "keyStories": [
+        {
+          "title": "C$100M fiscal 2027 target, with about C$20M expected from signed contracts",
+          "date": "2026-12-17",
+          "outlet": "Seeking Alpha",
+          "sentiment": "neutral",
+          "url": "https://seekingalpha.com/news/4683860-zenatech-says-signed-2027-contracts-cover-20-of-revenue-target"
+        },
+        {
+          "title": "Fiscal 2026 revenue expected to exceed C$40M, more than triple 2025",
+          "date": "2026-12-15",
+          "outlet": "Finviz",
+          "sentiment": "positive",
+          "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue"
+        },
+        {
+          "title": "Nasdaq bid-price notice; cure period runs to June 1, 2027, no reverse split planned",
+          "date": "2026-12-07",
+          "approxDate": true,
+          "outlet": "Kalkine Media",
+          "sentiment": "negative",
+          "url": "https://kalkine.com/news/announcements/zenatech-receives-nasdaq-bid-price-notice-rejects-reverse-split"
+        },
+        {
+          "title": "Adjusted EBITDA breakeven targeted for 2027",
+          "date": "2026-10-26",
+          "outlet": "Stocktwits",
+          "sentiment": "positive",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-targets-adjusted-ebitda-breakeven-in-2027-following-425-first-half-revenue-growth/cZU3d4gRByu"
+        }
+      ],
+      "coverage": [
+        {
+          "title": "ZenaTech says signed 2027 contracts cover 20% of revenue target (ZENA)",
+          "outlet": "Seeking Alpha",
+          "url": "https://seekingalpha.com/news/4683860-zenatech-says-signed-2027-contracts-cover-20-of-revenue-target",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "News brief: about C$20M of fiscal 2027 revenue is expected from contracts signed as of Dec 16, roughly 20% of the C$100M revenue target."
+        },
+        {
+          "title": "ZenaTech targets C$100M in 2027 revenue with AI drone push",
+          "outlet": "Investing.com",
+          "url": "https://www.investing.com/news/company-news/zenatech-targets-c100m-in-2027-revenue-with-ai-drone-push-93CH-5064060",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "The C$100M revenue target splits into C$70M consolidated revenue plus C$30M from AI-powered products and services."
+        },
+        {
+          "title": "ZenaTech Updates Fiscal 2027 Revenue Target, Says C$20 Million in Signed Contracts Expected to Convert Next Year",
+          "outlet": "Quiver Quantitative",
+          "url": "https://www.quiverquant.com/news/ZenaTech+Updates+Fiscal+2027+Revenue+Target,+Says+C$20+Million+in+Signed+Contracts+Expected+to+Convert+Next+Year",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Target kept unchanged; the C$20M excludes follow-on work and is a forward-looking objective, not a guarantee."
+        },
+        {
+          "title": "ZenaTech Updates Its C$100M Fiscal 2027 Revenue Target",
+          "outlet": "StockTitan",
+          "url": "https://www.stocktitan.net/news/ZENA/zena-tech-nasdaq-zena-updates-c-100-million-2027-revenue-target-with-gj457kceiy9g.html",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Release text: C$20M (US$14M) of 2027 revenue expected from signed contracts toward the C$100M target."
+        },
+        {
+          "title": "ZenaTech (NASDAQ: ZENA) Updates C$100 Million 2027 Revenue Target with C$20 Million Expected from Signed Contracts",
+          "outlet": "The Canadian Press News",
+          "url": "https://www.thecanadianpressnews.ca/globenewswire_press_releases/zenatech-nasdaq-zena-updates-c-100-million-2027-revenue-target-with-c-20-million-expected/article_e951a1b2-43ca-5271-9cb6-c96f6f873f11.html",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "The GlobeNewswire release as carried on The Canadian Press news feed."
+        },
+        {
+          "title": "ZenaTech (NASDAQ: ZENA) Updates C$100 Million 2027 Revenue Target with C$20 Million Expected from Signed Contracts",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-nasdaq-zena-updates-c-100-million-2027-revenue-target-with-c-20-million-expected-from-signed-contracts/cNdcSMxRa2K",
+          "date": "2026-12-17",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "The release reposted to the $ZENA Stocktwits news feed."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Expects 2026 Revenue to Exceed C$40M, More Than Triple 2025 Revenue",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/433685/zenatech-nasdaq-zena-expects-2026-revenue-to-exceed-c40m-more-than-triple-2025-revenue",
+          "date": "2026-12-15",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Preliminary, unaudited fiscal 2026 revenue above C$40M, against C$12.9M reported for fiscal 2025."
+        },
+        {
+          "title": "ZenaTech Expects 2026 Revenue to Exceed C$40 Million as Drone Services Drive Growth",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/433803/zenatech-expects-2026-revenue-to-exceed-c40-million-as-drone-services-drive-growth",
+          "date": "2026-12-15",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Drone as a Service made up about 93% of first-half 2026 revenue; the estimate is preliminary and unaudited."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Expects 2026 Revenue to Exceed C$40M, More Than Triple 2025 Revenue",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-nasdaq-zena-expects-2026-revenue-to-exceed-c-40-m-more-than-triple-2025-revenue/cN5y5geRabO",
+          "date": "2026-12-15",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "The fiscal 2026 revenue release on the $ZENA Stocktwits news feed."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) targets AI sales from drone surveys and software",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/optimistfi-2026-12-11-zenatech-nasdaq-zena-targets-ai-sales-from-drone-surveys-and-software",
+          "date": "2026-12-11",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Write-up on the plan to add AI-powered revenue from drone survey data and software."
+        },
+        {
+          "title": "ZenaTech Aktie: Kurs springt um 15 Prozent",
+          "outlet": "Trading-Treff",
+          "url": "https://trading-treff.de/trading/zenatech-aktie-kurs-springt-um-15-prozent",
+          "date": "2026-12-08",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "German-language report: shares rose about 15% on Monday evening after the Nasdaq notice was disclosed."
+        },
+        {
+          "title": "ZenaTech Receives Nasdaq Bid Price Notice, Rejects Reverse Split",
+          "outlet": "Kalkine Media",
+          "url": "https://kalkine.com/news/announcements/zenatech-receives-nasdaq-bid-price-notice-rejects-reverse-split",
+          "date": "2026-12-07",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Deficiency notice (Dec 3): closing bid under US$1.00 for 30 business days. 180-day cure period to June 1, 2027; no reverse split planned, and no assurance of keeping the listing."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Targets Additional $30M of AI-Powered Revenue on Top of $70M in 2027",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/12/03/zenatech-nasdaq-zena-targets-additional-30m-of-ai-powered-revenue-on-top-of-70m-in-2027/",
+          "date": "2026-12-03",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Sets the C$100M fiscal 2027 goal: C$70M consolidated revenue plus about C$30M from AI products."
+        },
+        {
+          "title": "ZenaTech Announces More than C$20 Million in Contracted Revenue Backlog Demonstrating Organic Growth",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/425156/zenatech-announces-more-than-c20-million-in-contracted-revenue-backlog-demonstrating-organic-growth",
+          "date": "2026-11-19",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Backlog above C$20M (about US$14M) across Drone as a Service and SaaS. Not IFRS revenue and not a guarantee; conversion timing is uncertain."
+        },
+        {
+          "title": "ZenaTech Targets Adjusted EBITDA Breakeven in 2027 Following 425% First-Half Revenue Growth",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-targets-adjusted-ebitda-breakeven-in-2027-following-425-first-half-revenue-growth/cZU3d4gRByu",
+          "date": "2026-10-26",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Adjusted EBITDA breakeven (non-IFRS) targeted for 2027; may be deferred to fund acquisitions, defense work or new technology."
+        }
+      ],
+      "dataPages": [
+        {
+          "label": "ZENA quote",
+          "outlet": "6ix",
+          "url": "https://6ix.com/stock/nasdaq-zena/zenatech-inc"
+        },
+        {
+          "label": "ZENA quote",
+          "outlet": "Morningstar",
+          "url": "https://www.morningstar.com/stocks/xnas/zena/quote"
+        },
+        {
+          "label": "ZENA symbol page",
+          "outlet": "Seeking Alpha",
+          "url": "https://seekingalpha.com/symbol/ZENA"
+        },
+        {
+          "label": "ZENA quote",
+          "outlet": "MarketBeat",
+          "url": "https://www.marketbeat.com/stocks/NASDAQ/ZENA/"
+        },
+        {
+          "label": "ZENA analyst forecast",
+          "outlet": "StockAnalysis",
+          "url": "https://stockanalysis.com/stocks/zena/forecast/"
+        },
+        {
+          "label": "ZENA price target",
+          "outlet": "TradingView",
+          "url": "https://www.tradingview.com/symbols/ZENA/forecast"
+        },
+        {
+          "label": "ZENA consensus estimates",
+          "outlet": "Investing.com",
+          "url": "https://www.investing.com/equities/zenatech-inc-consensus-estimates"
+        },
+        {
+          "label": "ZENA forecast",
+          "outlet": "TipRanks",
+          "url": "https://www.tipranks.com/stocks/zena/forecast"
+        }
+      ]
+    },
+    {
+      "id": "drones",
+      "label": "ZenaDrone / DaaS / Clients",
+      "headline": "Survey contract wins carry the Drone as a Service story",
+      "summary": "Coverage is mostly company-issued: solar and DOT survey contracts, the ZenaWorx platform and an early-stage AI chip program. No critical third-party coverage turned up in the window, so negative terms are few.",
+      "reach": {
+        "value": 1800000,
+        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "sources": [
+          {
+            "label": "Yahoo Finance audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/finance.yahoo.com/"
+          },
+          {
+            "label": "Nasdaq.com audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/nasdaq.com/"
+          },
+          {
+            "label": "BNN Bloomberg audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/bnnbloomberg.ca/"
+          }
+        ]
+      },
+      "socialEcho": {
+        "value": 320,
+        "note": "Approximate posts, replies and reposts about ZenaDrone and its services on X, Stocktwits and Reddit.",
+        "sources": [
+          {
+            "label": "ZenaDrone on X (live search)",
+            "url": "https://x.com/search?q=ZenaDrone&f=live"
+          },
+          {
+            "label": "$ZENA on Stocktwits",
+            "url": "https://stocktwits.com/symbol/ZENA"
+          },
+          {
+            "label": "ZenaDrone on Reddit",
+            "url": "https://www.reddit.com/search/?q=ZenaDrone"
+          }
+        ]
+      },
+      "keywords": {
+        "positive": [
+          "contract wins",
+          "solar",
+          "DOT survey",
+          "ZenaWorx",
+          "AI chips",
+          "acquisition",
+          "follow-on",
+          "potential revenue",
+          "commercial momentum",
+          "data center"
+        ],
+        "neutral": [
+          "Drone as a Service",
+          "ZenaDrone 1000",
+          "IQ series",
+          "Quantum OS",
+          "post-quantum",
+          "LiDAR",
+          "NSA",
+          "permitting reform",
+          "prototype",
+          "Mid-Atlantic"
+        ],
+        "negative": [
+          "early-stage",
+          "remains in development",
+          "comes later"
+        ]
+      },
+      "contracts": {
+        "title": "Announced contract values",
+        "note": "Company-announced figures in US$, as carried by third-party outlets. Potential values are follow-on or targets, not signed work.",
+        "items": [
+          {
+            "label": "Solar utility follow-on",
+            "valueUSD": 2500000,
+            "qualifier": "up to",
+            "status": "potential",
+            "date": "2026-11-04",
+            "outlet": "Nasdaq.com",
+            "url": "https://www.nasdaq.com/press-release/zenatechs-drone-service-signs-nearly-us-1-million-solar-construction-survey-contrac-2"
+          },
+          {
+            "label": "Residential development project",
+            "valueUSD": 1700000,
+            "qualifier": ">",
+            "status": "potential",
+            "date": "2026-12-01",
+            "outlet": "Generation-NT",
+            "url": "https://www.generation-nt.com/communiques-presse/zenatech-nasdaq-zena-drone-as-service-expands-large-development-2085326"
+          },
+          {
+            "label": "Solar utility construction surveys",
+            "valueUSD": 1000000,
+            "qualifier": "≈",
+            "status": "signed",
+            "date": "2026-11-04",
+            "outlet": "Nasdaq.com",
+            "url": "https://www.nasdaq.com/press-release/zenatechs-drone-service-signs-nearly-us-1-million-solar-construction-survey-contrac-2"
+          },
+          {
+            "label": "First solar client (target)",
+            "valueUSD": 600000,
+            "qualifier": "",
+            "status": "potential",
+            "date": "2026-11-06",
+            "outlet": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/ai/articles/zenatechs-drone-enters-solar-surveying-133000956.html"
+          },
+          {
+            "label": "Mid-Atlantic DOT surveys, 8 projects",
+            "valueUSD": 503000,
+            "qualifier": "≈",
+            "status": "signed",
+            "date": "2026-11-10",
+            "outlet": "GlobeNewswire",
+            "url": "https://www.globenewswire.com/news-release/2026/11/10/3399384/0/en/zenatech-s-drone-as-a-service-wins-three-new-mid-atlantic-dot-survey-contracts-bringing-department-of-transportation-work-to-over-500-000-in-revenue-over-eight-projects.html"
+          },
+          {
+            "label": "Solar school and municipal awards",
+            "valueUSD": 110000,
+            "qualifier": ">",
+            "status": "signed",
+            "date": "2026-11-06",
+            "outlet": "Yahoo Finance",
+            "url": "https://finance.yahoo.com/technology/ai/articles/zenatechs-drone-enters-solar-surveying-133000956.html"
+          }
+        ]
+      },
+      "keyStories": [
+        {
+          "title": "Proprietary AI chips with post-quantum security, to be evaluated across ZenaDrone models",
+          "date": "2026-12-09",
+          "outlet": "Finviz",
+          "sentiment": "positive",
+          "url": "https://finviz.com/news/431595/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-20-standards"
+        },
+        {
+          "title": "Solar utility survey contracts near US$1M, with up to US$2.5M follow-on",
+          "date": "2026-11-04",
+          "outlet": "Nasdaq.com",
+          "sentiment": "positive",
+          "url": "https://www.nasdaq.com/press-release/zenatechs-drone-service-signs-nearly-us-1-million-solar-construction-survey-contrac-2"
+        },
+        {
+          "title": "Three new Mid-Atlantic DOT survey contracts; DOT work passes US$500K over eight projects",
+          "date": "2026-11-10",
+          "outlet": "GlobeNewswire",
+          "sentiment": "positive",
+          "url": "https://www.globenewswire.com/news-release/2026/11/10/3399384/0/en/zenatech-s-drone-as-a-service-wins-three-new-mid-atlantic-dot-survey-contracts-bringing-department-of-transportation-work-to-over-500-000-in-revenue-over-eight-projects.html"
+        },
+        {
+          "title": "ZenaWorx: drone and LiDAR construction intelligence aimed at AI data center builds",
+          "date": "2026-10-20",
+          "outlet": "FinancialContent",
+          "sentiment": "positive",
+          "url": "https://www.financialcontent.com/article/b2idigital-2026-10-20-zenatech-details-zenaworx-drone-based-construction-intelligence-platform-targeting-ai-data-center-development"
+        },
+        {
+          "title": "29th Drone as a Service acquisition: Merritt Paul Land Surveying (Georgia, licensed in 17 states)",
+          "date": "2026-09-15",
+          "outlet": "PrivSource",
+          "sentiment": "positive",
+          "url": "https://www.privsource.com/acquisitions/deal/zenatech-acquires-merritt-paul-land-surveying-llc-ane_zIk1CvKJug"
+        },
+        {
+          "title": "ZenaDrone 2000 heavy-lift interceptor advances toward flight testing",
+          "date": "",
+          "outlet": "Defense Advancement",
+          "sentiment": "neutral",
+          "url": "https://www.defenseadvancement.com/news/zenadrone-2000-heavy-lift-interceptor-advances-toward-flight-testing/"
+        }
+      ],
+      "coverage": [
+        {
+          "title": "Growing Through Acquisition: What I've Learned Building ZenaTech",
+          "outlet": "CEOWORLD magazine",
+          "url": "https://ceoworld.biz/2026/12/18/growing-through-acquisition-what-ive-learned-building-zenatech",
+          "date": "2026-12-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "summary": "First-person piece on the acquisition-led Drone as a Service roll-up."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Announces Development of Proprietary AI Chips with Post-Quantum Cybersecurity for Autonomous AI Drones Targeting NSA CNSA 2.0 Standards",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/431595/zenatech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-20-standards",
+          "date": "2026-12-09",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Early-stage AI chip program for onboard drone processing, to be evaluated across the ZenaDrone 1000 and IQ series."
+        },
+        {
+          "title": "ZenaTech Launches AI Semiconductor Development Programme for Autonomous Drones and Post-Quantum Security",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/431708/zenatech-launches-ai-semiconductor-development-programme-for-autonomous-drones-and-post-quantum-security",
+          "date": "2026-12-09",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "The program is at architecture, simulation and prototype design; hardware prototyping comes later."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Announces Development of Proprietary AI Chips with Post-Quantum Cybersecurity for Autonomous AI Drones",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-nasdaq-zena-announces-development-of-proprietary-ai-chips-with-post-quantum-cybersecurity-for-autonomous-ai-drones-targeting-nsa-cnsa-2-0-standards/cN5jyRIR9wj",
+          "date": "2026-12-09",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "The AI chips release on the $ZENA Stocktwits news feed."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Targets Drone Growth as US Permitting Reform Could Unlock US$1.5 Trillion in Investment",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/12/08/zenatech-nasdaq-zena-targets-drone-growth-as-us-permitting-reform-could-unlock-us15-trillion-in-investment/",
+          "date": "2026-12-08",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Links possible US permitting reform to demand for drone survey and inspection work."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Highlights Quantum OS Development After NSA Cybersecurity Advisory",
+          "outlet": "BNN Bloomberg",
+          "url": "https://www.bnnbloomberg.ca/press-releases/2026/12/04/zenatech-nasdaq-zena-highlights-quantum-os-development-after-nsa-cybersecurity-advisory/",
+          "date": "2026-12-04",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Quantum OS for drones remains in development, framed around an NSA post-quantum advisory."
+        },
+        {
+          "title": "ZenaTech Highlights Quantum OS Development After NSA Cybersecurity Advisory",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/pressreach-2026-12-4-zenatech-highlights-quantum-os-development-after-nsa-cybersecurity-advisory",
+          "date": "2026-12-04",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "The same Quantum OS release, syndicated."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Drone as a Service Expands on Large Development Project",
+          "outlet": "Generation-NT",
+          "url": "https://www.generation-nt.com/communiques-presse/zenatech-nasdaq-zena-drone-as-service-expands-large-development-2085326",
+          "date": "2026-12-01",
+          "platform": "other",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Residential development surveying engagement with over US$1.7M of potential revenue across the construction lifecycle."
+        },
+        {
+          "title": "ZenaTech Highlights Commercial Momentum Across Its Drone as a Service Business with US$1.8 Million in Recent Contract Wins and a C$20 Million Consolidated Contracted Revenue Backlog",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/426729/zenatech-highlights-commercial-momentum-across-its-drone-as-a-service-business-with-us18-million-in-recent-contract-wins-and-a-c20-million-consolidated-contracted-revenue-backlog",
+          "date": "2026-11-24",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "About US$1.8M in recent awards plus about US$3.5M of potential follow-on business."
+        },
+        {
+          "title": "ZenaTech's Drone as a Service Wins Three New Mid-Atlantic DOT Survey Contracts, Bringing Department of Transportation Work to Over $500,000 in Revenue Over Eight Projects",
+          "outlet": "GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/11/10/3399384/0/en/zenatech-s-drone-as-a-service-wins-three-new-mid-atlantic-dot-survey-contracts-bringing-department-of-transportation-work-to-over-500-000-in-revenue-over-eight-projects.html",
+          "date": "2026-11-10",
+          "platform": "other",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "DOT survey work now about US$503K across eight projects in three states."
+        },
+        {
+          "title": "ZenaTech's Drone as a Service Enters Solar Surveying Market with U.S. School Contract Wins, Targeting $600,000 in Revenue from First Solar Client",
+          "outlet": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/technology/ai/articles/zenatechs-drone-enters-solar-surveying-133000956.html",
+          "date": "2026-11-06",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Two solar awards (school campus and municipal) worth over US$110K; about US$600K targeted from the first solar client."
+        },
+        {
+          "title": "ZenaTech's Drone as a Service Signs Nearly US$1 Million in Solar Construction Survey Contracts for a U.S. Utility with Potential for US$2.5 Million in Follow-On Revenue",
+          "outlet": "Nasdaq.com",
+          "url": "https://www.nasdaq.com/press-release/zenatechs-drone-service-signs-nearly-us-1-million-solar-construction-survey-contrac-2",
+          "date": "2026-11-04",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Utility solar construction surveys near US$1M, with potential follow-on of up to US$2.5M."
+        },
+        {
+          "title": "ZenaTech secures solar utility and campus contracts with drone AI surveying",
+          "outlet": "Unmanned Systems Technology",
+          "url": "https://www.unmannedsystemstechnology.com/2026/11/zenatech-secures-solar-utility-campus-contracts-with-drone-ai-surveying/",
+          "date": "2026-11",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Trade-press roundup of the November solar utility and campus survey wins."
+        },
+        {
+          "title": "ZenaTech Details ZenaWorx Drone-Based Construction Intelligence Platform Targeting AI Data Center Development",
+          "outlet": "FinancialContent",
+          "url": "https://www.financialcontent.com/article/b2idigital-2026-10-20-zenatech-details-zenaworx-drone-based-construction-intelligence-platform-targeting-ai-data-center-development",
+          "date": "2026-10-20",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "ZenaWorx turns drone and LiDAR data into construction progress insights, sold through the Drone as a Service network."
+        },
+        {
+          "title": "ZenaTech Details ZenaWorx Drone-Based Construction Intelligence Platform Targeting AI Data Center Development",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-details-zena-worx-drone-based-construction-intelligence-platform-targeting-ai-data-center-development/cZxqw79RBuu",
+          "date": "2026-10-20",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "The ZenaWorx release on the $ZENA Stocktwits news feed."
+        }
+      ],
+      "dataPages": [
+        {
+          "label": "ZenaTech tag (all stories)",
+          "outlet": "DroneLife",
+          "url": "https://dronelife.com/tag/zenatech/"
+        },
+        {
+          "label": "ZenaDrone tag (all stories)",
+          "outlet": "DroneLife",
+          "url": "https://dronelife.com/tag/zenadrone/"
+        },
+        {
+          "label": "P-1 interceptor flight testing",
+          "outlet": "Defense Advancement",
+          "url": "https://www.defenseadvancement.com/news/flight-testing-begins-for-low-cost-interceptor-p-1-counter-drone-platform/"
+        },
+        {
+          "label": "ZenaDrone maritime defense patent filing",
+          "outlet": "Quantisnow",
+          "url": "https://quantisnow.com/insight/zenatechs-zenadrone-announces-the-filing-of-a-patent-for-its-6443632"
+        }
+      ]
+    },
+    {
+      "id": "competitors",
+      "label": "Competitors",
+      "headline": "Ondas gains on an FAA waiver as Red Cat resets after Gauntlet II",
+      "summary": "Ondas leads December coverage on Cyberhawk's four-drones-per-pilot waiver and a Pentagon drone push. Red Cat's withdrawn 2026 revenue target after Gauntlet II is still the main negative story.",
+      "reach": {
+        "value": 5000000,
+        "note": "Approximate readers of the listed items. Check outlet audiences on Similarweb.",
+        "sources": [
+          {
+            "label": "Yahoo Finance audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/finance.yahoo.com/"
+          },
+          {
+            "label": "Benzinga audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/benzinga.com/"
+          },
+          {
+            "label": "24/7 Wall St. audience (Similarweb)",
+            "url": "https://www.similarweb.com/website/247wallst.com/"
+          }
+        ]
+      },
+      "socialEcho": {
+        "value": 1200,
+        "note": "Approximate posts, replies and reposts about the ten competitors on X, Stocktwits and Reddit.",
+        "sources": [
+          {
+            "label": "ONDS social sentiment (LunarCrush)",
+            "url": "https://lunarcrush.com/en/stock/ondas-holdings-inc-common-stock-onds"
+          },
+          {
+            "label": "RCAT Reddit mentions (ChartExchange)",
+            "url": "https://chartexchange.com/symbol/nasdaq-rcat/trends/reddit/"
+          },
+          {
+            "label": "$RCAT on Stocktwits",
+            "url": "https://stocktwits.com/symbol/RCAT"
+          }
+        ]
+      },
+      "keywords": {
+        "positive": [
+          "FAA waiver",
+          "BVLOS",
+          "rallied",
+          "production contract",
+          "follow-on",
+          "Army Agreement",
+          "milestone",
+          "expanding production",
+          "collaboration",
+          "defense sales"
+        ],
+        "neutral": [
+          "Pentagon",
+          "Gauntlet II",
+          "Cyberhawk",
+          "Section 232",
+          "tariff",
+          "interim",
+          "shareholder update",
+          "Ghost-X",
+          "counter-drone",
+          "Abrams"
+        ],
+        "negative": [
+          "withdraws",
+          "pulled guidance",
+          "revenue miss",
+          "plunges",
+          "tumbles",
+          "lost its guidance",
+          "target cut",
+          "Gauntlet II miss",
+          "more slowly",
+          "down about 48%"
+        ]
+      },
+      "companies": [
+        {
+          "id": "RCAT",
+          "name": "Red Cat",
+          "ticker": "RCAT"
+        },
+        {
+          "id": "ONDS",
+          "name": "Ondas",
+          "ticker": "ONDS"
+        },
+        {
+          "id": "UMAC",
+          "name": "Unusual Machines",
+          "ticker": "UMAC"
+        },
+        {
+          "id": "SKYDIO",
+          "name": "Skydio",
+          "ticker": "Private",
+          "background": {
+            "title": "Skydio X10, Dock for X10 and R10 added to the Blue UAS Cleared List",
+            "date": "2026-07-23",
+            "outlet": "DroneXL",
+            "url": "https://dronexl.co/2026/07/23/skydio-full-lineup-blue-uas-cleared-list/"
+          }
+        },
+        {
+          "id": "UAVS",
+          "name": "AgEagle / EagleNXT",
+          "ticker": "UAVS"
+        },
+        {
+          "id": "DPRO",
+          "name": "Draganfly",
+          "ticker": "DPRO"
+        },
+        {
+          "id": "SPAI",
+          "name": "Safe Pro",
+          "ticker": "SPAI"
+        },
+        {
+          "id": "AVAV",
+          "name": "AeroVironment",
+          "ticker": "AVAV"
+        },
+        {
+          "id": "KTOS",
+          "name": "Kratos",
+          "ticker": "KTOS"
+        },
+        {
+          "id": "ANDURIL",
+          "name": "Anduril",
+          "ticker": "Private",
+          "background": {
+            "title": "Anduril lands $2.9B Navy contract, plans $3.7B Baltimore shipyard",
+            "date": "2026-10",
+            "approxDate": true,
+            "outlet": "AI Weekly",
+            "url": "https://aiweekly.co/alerts/anduril-lands-29b-navy-contract-plans-37b-baltimore-shipyard"
+          }
+        }
+      ],
+      "keyStories": [
+        {
+          "title": "Red Cat pulls its US$150–180M 2026 sales goal after the Pentagon Gauntlet II miss",
+          "date": "2026-11-18",
+          "outlet": "DroneXL",
+          "sentiment": "negative",
+          "url": "https://dronexl.co/2026/11/18/red-cat-withdraws-2026-revenue-target-gauntlet-ii/"
+        },
+        {
+          "title": "Ondas stock rises as Cyberhawk wins an FAA waiver for four drones per pilot",
+          "date": "2026-12-17",
+          "outlet": "Yahoo Finance",
+          "sentiment": "positive",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-stock-rises-cyberhawk-wins-164110057.html"
+        },
+        {
+          "title": "Drone stocks rally as the Pentagon lines up about US$12B for drones",
+          "date": "2026-12-17",
+          "outlet": "24/7 Wall St.",
+          "sentiment": "positive",
+          "url": "https://247wallst.com/investing/2026/12/17/now-were-moving-in-weeks-says-war-secretary-pete-hegseth-ondas-just-rose-5-as-the-pentagon-lines-up-12-billion-for-drones/"
+        },
+        {
+          "title": "Red Cat faces a securities lawsuit after its stock drop and withdrawn 2026 guidance",
+          "date": "",
+          "outlet": "NewsBreak (TipRanks)",
+          "sentiment": "negative",
+          "url": "https://www.newsbreak.com/tipranks-336537182/5065742133349-red-cat-holdings-faces-securities-lawsuit-after-32-stock-drop-and-withdrawn-2026-guidance"
+        },
+        {
+          "title": "Kratos wins an approximately US$70M air defense production contract",
+          "date": "2026-12-10",
+          "outlet": "ASDNews",
+          "sentiment": "positive",
+          "url": "https://asdnews.com/news/defense/2026/12/10/kratos-receives-approximate-70m-air-defense-system-single-award-production-contract"
+        }
+      ],
+      "coverage": [
+        {
+          "title": "FAA Gives Contractor Cyberhawk a Four-Drone, One-Pilot BVLOS Waiver",
+          "outlet": "DroneXL",
+          "url": "https://dronexl.co/2026/12/18/cyberhawk-faa-waiver-four-drones-per-pilot-nationwide/",
+          "date": "2026-12-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Certificate 107W-2026-02631 runs through 2030: nationwide, with a 1-statute-mile visibility floor and no listed sites."
+        },
+        {
+          "title": "Ondas stock rises as Cyberhawk wins FAA waiver for 4 drones per pilot",
+          "outlet": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-stock-rises-cyberhawk-wins-164110057.html",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Investing.com story on Yahoo Finance: Ondas shares rose about 7.4% after its Cyberhawk unit won a nationwide multi-drone BVLOS waiver."
+        },
+        {
+          "title": "Cyberhawk wins FAA waiver for multi-drone BVLOS operations",
+          "outlet": "Investing.com",
+          "url": "https://www.investing.com/news/company-news/cyberhawk-wins-faa-waiver-for-multidrone-bvlos-operations-93CH-5092677",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "One remote pilot may fly up to four autonomous inspection drones beyond visual line of sight, dock-based or not."
+        },
+        {
+          "title": "Cyberhawk Wins FAA Waiver to Fly Up to Four Drones at Once",
+          "outlet": "StockTitan",
+          "url": "https://www.stocktitan.net/news/ONDS/cyberhawk-secures-nationwide-faa-waiver-to-fly-up-to-four-inspection-e66ln3991w4g.html",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Release text on the nationwide FAA waiver for utility, energy and construction inspections."
+        },
+        {
+          "title": "Ondas (ONDS) Subsidiary Cyberhawk Gets FAA Waiver for Four Autonomous Drones",
+          "outlet": "GuruFocus",
+          "url": "https://www.gurufocus.com/news/9261659/ondas-onds-subsidiary-cyberhawk-gets-faa-waiver-for-four-autonomous-drones",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Short take on the Cyberhawk FAA waiver and what it allows."
+        },
+        {
+          "title": "Ondas Eyes 'Cost-Effective' Operations After Cyberhawk Unit Secures FAA Waiver",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/ondas-eyes-cost-effective-operations-after-cyberhawk-unit-secures-faa-waiver-retail-sees-opportunity-during-peace-time/cNdckCIRa2j",
+          "date": "2026-12-17",
+          "platform": "social",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Stocktwits write-up on retail sentiment after the Cyberhawk FAA waiver."
+        },
+        {
+          "title": "'Now We're Moving in Weeks,' Says War Secretary Pete Hegseth. Ondas Just Rose 5% as the Pentagon Lines Up $12 Billion for Drones",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/17/now-were-moving-in-weeks-says-war-secretary-pete-hegseth-ondas-just-rose-5-as-the-pentagon-lines-up-12-billion-for-drones/",
+          "date": "2026-12-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS",
+            "AVAV",
+            "KTOS",
+            "UMAC",
+            "RCAT"
+          ],
+          "summary": "Drone stocks rallied on a reported US$12B Pentagon drone push; AeroVironment, at about US$126, is still down about 48% year to date."
+        },
+        {
+          "title": "3 Drone Technology Stocks to Watch as Industry Momentum Builds",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/3045628/3-drone-technology-stocks-to-watch-as-industry-momentum-builds",
+          "date": "2026-12-15",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "companies": [
+            "AVAV",
+            "UMAC"
+          ],
+          "summary": "AeroVironment is expanding production of drones and counter-drone systems; enterprise sales were 88% of Unusual Machines' Q3 2026 revenue."
+        },
+        {
+          "title": "Safe Pro Enters 5 Year U.S. Army Agreement to Sell AI Threat-Mapping Capabilities Through Army UAS Marketplace",
+          "outlet": "GlobeNewswire",
+          "url": "https://globenewswire.com/news-release/2026/12/14/3420669/0/en/safe-pro-enters-5-year-u-s-army-agreement-to-sell-ai-threat-mapping-capabilities-through-army-uas-marketplace.html",
+          "date": "2026-12-14",
+          "platform": "other",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "SPAI"
+          ],
+          "summary": "Five-year agreement with a 60-month ordering period, effective Dec 2, 2026."
+        },
+        {
+          "title": "The New Drone Tariff Rule That Could Help AeroVironment and Kratos Stock",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/12/the-new-drone-tariff-rule-that-could-help-aerovironment-and-kratos-stock/",
+          "date": "2026-12-12",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "companies": [
+            "AVAV",
+            "KTOS"
+          ],
+          "summary": "Drone makers can apply to suspend the 100% Section 232 drone tariff by building U.S. plants."
+        },
+        {
+          "title": "Kratos Receives Approximate $70M Air Defense System Single Award Production Contract",
+          "outlet": "ASDNews",
+          "url": "https://asdnews.com/news/defense/2026/12/10/kratos-receives-approximate-70m-air-defense-system-single-award-production-contract",
+          "date": "2026-12-10",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "KTOS"
+          ],
+          "summary": "About US$70M single-award production contract for hardware on an undisclosed, mission-critical air defense system."
+        },
+        {
+          "title": "EagleNXT Receives Follow-On eBee VISION Order for French Army Among Six New Drone Orders Across Five Countries",
+          "outlet": "GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/12/10/3419051/0/en/eaglenxt-receives-follow-on-ebee-vision-order-for-french-army-among-six-new-drone-orders-across-five-countries.html",
+          "date": "2026-12-10",
+          "platform": "other",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "UAVS"
+          ],
+          "summary": "Follow-on French Army order is one of six new drone orders across five countries."
+        },
+        {
+          "title": "Safe Pro Group Completes First Army Milestone Valued at $995,000",
+          "outlet": "TipRanks",
+          "url": "https://tipranks.com/news/company-announcements/safe-pro-group-completes-first-army-milestone-valued-at-995000",
+          "date": "2026-12-10",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "SPAI",
+            "ANDURIL"
+          ],
+          "summary": "Army accepted the first milestone of a US$2.5M contract to protect Abrams tanks with threat-detection software on Anduril's Ghost-X drone."
+        },
+        {
+          "title": "EagleNXT Names Steve Mathias Interim Chief Operating Officer, Uniting Sales, Operations, and Delivery Under One Leader",
+          "outlet": "GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/12/08/3417150/0/en/eaglenxt-names-steve-mathias-interim-chief-operating-officer-uniting-sales-operations-and-delivery-under-one-leader.html",
+          "date": "2026-12-08",
+          "platform": "other",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "companies": [
+            "UAVS"
+          ],
+          "summary": "Interim COO appointed effective Dec 1 after the prior COO retired."
+        },
+        {
+          "title": "EagleNXT Provides Shareholder Update as Focus Shifts from Investment to Order Conversions and Cost Discipline",
+          "outlet": "Stockhouse",
+          "url": "https://stockhouse.com/news/press-releases/2026/12/01/eaglenxt-provides-shareholder-update-as-focus-shifts-from-investment-to-order",
+          "date": "2026-12-01",
+          "platform": "news",
+          "country": "CA",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "companies": [
+            "UAVS"
+          ],
+          "summary": "Shareholder update: capital deployment program complete; focus turns to converting orders and controlling costs."
+        },
+        {
+          "title": "Draganfly and Estonian-Ukrainian DOD Solution Sign Agreement to Advance AI-Powered Autonomy for Unmanned Systems",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/426140/draganfly-and-estonian-ukrainian-dod-solution-sign-agreement-to-advance-ai-powered-autonomy-for-unmanned-systems",
+          "date": "2026-11-23",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "DPRO"
+          ],
+          "summary": "MOU to integrate DOD Solution's onboard autonomy into selected Draganfly systems."
+        },
+        {
+          "title": "Draganfly and TAF Industries Announce Strategic Collaboration to Advance Canada-Ukraine Defence Manufacturing Capabilities",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/426129/draganfly-and-taf-industries-announce-strategic-collaboration-to-advance-canada-ukraine-defence-manufacturing-capabilities",
+          "date": "2026-11-23",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "DPRO"
+          ],
+          "summary": "Strategic collaboration on Canadian manufacturing of Ukrainian unmanned systems."
+        },
+        {
+          "title": "Red Cat Withdraws 2026 Revenue Forecast as Defense Contracts Progress More Slowly Than Expected",
+          "outlet": "DroneLife",
+          "url": "https://dronelife.com/2026/11/18/red-cat-2026-revenue-forecast-defense-contracts/",
+          "date": "2026-11-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "Slower defense funding and awards, plus the Gauntlet II result, led Red Cat to drop its 2026 target."
+        },
+        {
+          "title": "Red Cat Pulls $150M-$180M Sales Goal After Pentagon Gauntlet II Miss",
+          "outlet": "DroneXL",
+          "url": "https://dronexl.co/2026/11/18/red-cat-withdraws-2026-revenue-target-gauntlet-ii/",
+          "date": "2026-11-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "The US$150–180M target, reaffirmed in August, is withdrawn after the Gauntlet II miss."
+        },
+        {
+          "title": "Red Cat Stock Tumbles: First It Lost the Gauntlet, Then Lost Its Guidance",
+          "outlet": "Benzinga",
+          "url": "https://www.benzinga.com/markets/equities/26/11/63350185/red-cat-stock-tumbles-first-it-lost-the-gauntlet-then-lost-its-guidance",
+          "date": "2026-11-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "Shares fell sharply in early trading after Red Cat lost its guidance."
+        },
+        {
+          "title": "Red Cat Plunges 34% After Revenue Miss, Pulled Guidance and Needham Target Cut; Ondas and AeroVironment Dip",
+          "outlet": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/red-cat-plunges-34-revenue-141753303.html",
+          "date": "2026-11-17",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT",
+            "ONDS",
+            "AVAV"
+          ],
+          "summary": "Q3 revenue of about US$12M came in far below estimates; Ondas and AeroVironment slipped under 1%."
+        },
+        {
+          "title": "Why Is RCAT Stock Plunging More Than 24% Overnight?",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/markets/equity/why-is-rcat-stock-plunging-more-than-24-overnight/cNbalBcR9gy",
+          "date": "2026-11-17",
+          "approxDate": true,
+          "platform": "social",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "Overnight selloff after the guidance withdrawal, with retail reaction."
+        },
+        {
+          "title": "Red Cat Holdings: No Formal Guidance, Big Selloff - I Loaded The Truck",
+          "outlet": "Seeking Alpha",
+          "url": "https://seekingalpha.com/article/4884179-red-cat-holdings-no-formal-guidance-big-selloff-i-loaded-the-truck",
+          "date": "2026-11",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "opinion",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "Contributor takes the contrarian side after the selloff."
+        },
+        {
+          "title": "Red Cat (RCAT), Do or Die, 2026 Q3",
+          "outlet": "Invest While You Work (Substack)",
+          "url": "https://investwhileyouwork.substack.com/p/red-cat-rcat-do-or-die-2026-q3",
+          "date": "2026-11",
+          "approxDate": true,
+          "platform": "other",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "companies": [
+            "RCAT"
+          ],
+          "summary": "Earnings-call analysis, including CFO remarks on low-light and underground Gauntlet II scenarios."
+        },
+        {
+          "title": "Draganfly Announces US Defense Sales Across Heavy Lift and Commander 3XL Platforms",
+          "outlet": "Finviz",
+          "url": "https://finviz.com/news/408758/draganfly-announces-us-defense-sales-across-heavy-lift-and-commander-3xl-platforms",
+          "date": "2026-10-27",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "DPRO"
+          ],
+          "summary": "Defense sales across multiple Light Infantry Divisions for its Heavy Lift and Commander 3XL platforms."
+        }
+      ],
+      "dataPages": [
+        {
+          "label": "ONDS social sentiment",
+          "outlet": "LunarCrush",
+          "url": "https://lunarcrush.com/en/stock/ondas-holdings-inc-common-stock-onds"
+        },
+        {
+          "label": "RCAT Reddit mention trends",
+          "outlet": "ChartExchange",
+          "url": "https://chartexchange.com/symbol/nasdaq-rcat/trends/reddit/"
+        },
+        {
+          "label": "$RCAT stream",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/symbol/RCAT"
+        },
+        {
+          "label": "$ONDS stream",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/symbol/ONDS"
+        },
+        {
+          "label": "Every publicly traded drone company",
+          "outlet": "FlightBrief",
+          "url": "https://flightbrief.news/topics/drone-stocks/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- DASHBOARD_DATA:END -->
+
+<script>
+{
+/* ---------- configuration (UI code: the daily refresh never edits this) ---------- */
+const PASSWORD = 'Toronto';
+const TZ = 'America/New_York';
+const STALE_HOURS = 30;
+/* Company-owned domains and accounts are never linked, whatever the data says. */
+const BLOCKED_DOMAINS = ['zenatech.com','zenadrone.com','zenatech.ai','epazz.com','redcat.red','ondas.com','unusualmachines.com','skydio.com','eaglenxt.com','ageagle.com','draganfly.com','safeproai.com','avinc.com','kratosdefense.com','anduril.com'];
+const BLOCKED_PATHS = /(?:^|\.)(?:x|twitter|linkedin|facebook|instagram|youtube)\.com\/(?:company\/|@)?zena(?:tech|drone)/i;
+
+const PLATFORMS = [['news','News / Finance'],['social','X / Social'],['other','Other']];
+const COUNTRIES = [['US','United States'],['CA','Canada'],['other','Other']];
+const SENTS = [['positive','Positive'],['neutral','Neutral'],['negative','Negative']];
+const KINDS = {'article':'Independent article','press-release':'Syndicated press release','opinion':'Opinion / analysis'};
+const L = Object.fromEntries([...PLATFORMS,...COUNTRIES,...SENTS]);
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const allowedUrl = u => {
+  try {
+    const url = new URL(u);
+    if (!/^https?:$/.test(url.protocol)) return false;
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
+    if (BLOCKED_DOMAINS.some(d => host === d || host.endsWith('.' + d))) return false;
+    return !BLOCKED_PATHS.test(host + url.pathname);
+  } catch { return false; }
+};
+/* text must already be escaped */
+const link = (url, text, cls = '') => allowedUrl(url)
+  ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}<span class="ext" aria-hidden="true"> ↗</span><span class="sr"> (opens in a new tab)</span></a>`
+  : `<span class="${cls}" title="Link withheld: not a third-party source">${text}</span>`;
+
+const etDay = iso => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date(iso)).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}`;
+};
+const shift = (ymd, n) => { const [y, m, d] = ymd.split('-').map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`; };
+const weekday = ymd => { const [y, m, d] = ymd.split('-').map(Number); return WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; };
+const fmtDate = (s, year = true) => {
+  if (!s) return '';
+  const [y, m, d] = String(s).split('-').map(Number);
+  if (!m) return String(y);
+  if (!d) return `${MON[m - 1]} ${y}`;
+  return year ? `${MON[m - 1]} ${d}, ${y}` : `${MON[m - 1]} ${d}`;
+};
+const dateTxt = (it, year = true) => it.date ? `${it.approxDate ? '≈ ' : ''}${fmtDate(it.date, year)}` : 'Date not confirmed';
+const fmtUpdated = iso => {
+  const d = new Date(iso);
+  return isNaN(d) ? 'unknown' : new Intl.DateTimeFormat('en-US', {timeZone: TZ, month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'}).format(d);
+};
+const compact = n => {
+  n = Number(n) || 0;
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M';
+  if (n >= 1e4) return Math.round(n / 1e3) + 'K';
+  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'K';
+  return String(Math.round(n));
+};
+const usd = n => n >= 1e6 ? 'US$' + (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : 'US$' + Math.round(n / 1e3) + 'K';
+/* whole percentages that always add up to 100 */
+const shares = counts => {
+  const tot = counts.reduce((a, b) => a + b, 0);
+  if (!tot) return counts.map(() => 0);
+  const raw = counts.map(c => c * 100 / tot), out = raw.map(Math.floor);
+  let rem = 100 - out.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]).slice(0, rem).forEach(([, i]) => out[i]++);
+  return out;
+};
+const inWindow = (it, start, end) => {
+  const s = it.date || '';
+  if (s.length === 10) return s >= start && s <= end;
+  if (s.length === 7) return s >= start.slice(0, 7) && s <= end.slice(0, 7);
+  return false;
+};
+const byDate = (a, b) => (b.date || '').localeCompare(a.date || '');
+const valid = d => !!(d && typeof d === 'object' && d.meta && !isNaN(Date.parse(d.meta.lastUpdated)) && Array.isArray(d.tabs) && d.tabs.length && d.tabs.every(t => t && typeof t.id === 'string' && Array.isArray(t.coverage)));
+
+/* ---------- data + state ---------- */
+let DATA = null, origin = 'embedded in this file';
+try { DATA = JSON.parse($('#dashboard-data').textContent); } catch { DATA = null; }
+if (!valid(DATA)) DATA = {meta: {lastUpdated: '', windowDays: 60}, tabs: []};
+const state = {unlocked: false, tab: null, filter: null, q: ''};
+let S = null; /* stats for the tab on screen */
+
+const curTab = () => DATA.tabs.find(t => t.id === state.tab) || DATA.tabs[0];
+
+function stats(tab) {
+  const end = etDay(DATA.meta.lastUpdated), win = Math.max(7, Number(DATA.meta.windowDays) || 60), start = shift(end, -(win - 1));
+  const items = (tab.coverage || []).filter(i => inWindow(i, start, end));
+  const on = d => items.filter(i => i.date === d).length;
+  const trend = [...Array(7)].map((_, k) => { const d = shift(end, k - 6); return {d, n: on(d)}; });
+  const cur = trend.reduce((a, t) => a + t.n, 0);
+  const prev = [...Array(7)].reduce((a, _, k) => a + on(shift(end, k - 13)), 0);
+  const group = (key, defs) => { const c = defs.map(([k]) => items.filter(i => i[key] === k).length), p = shares(c); return defs.map(([k, l], i) => ({k, l, n: c[i], p: p[i], i})); };
+  return {start, end, win, items, trend, cur, prev,
+    platform: group('platform', PLATFORMS), country: group('country', COUNTRIES), sentiment: group('sentiment', SENTS),
+    pr: items.filter(i => i.kind === 'press-release').length};
+}
+
+function matches(it, f) {
+  if (!f) return true;
+  switch (f.type) {
+    case 'kw': return `${it.title} ${it.summary}`.toLowerCase().includes(f.value.toLowerCase());
+    case 'company': return (it.companies || []).includes(f.value);
+    case 'date': return it.date === f.value;
+    case 'recent': return (it.date || '').length === 10 && it.date >= S.trend[0].d && it.date <= S.end;
+    default: return it[f.type] === f.value;
+  }
+}
+function filterLabel(type, value) {
+  const tab = curTab();
+  switch (type) {
+    case 'kw': return `Keyword: “${value}”`;
+    case 'date': return `${weekday(value)} ${fmtDate(value, false)}`;
+    case 'recent': return 'Last 7 days';
+    case 'company': return (tab.companies || []).find(c => c.id === value)?.name || value;
+    case 'sentiment': return `Sentiment: ${L[value] || value}`;
+    case 'platform': return `Platform: ${L[value] || value}`;
+    case 'country': return `Country: ${L[value] || value}`;
+    default: return value;
+  }
+}
+
+/* ---------- header + footer ---------- */
+function paintChrome() {
+  $('#updated').textContent = `Last updated: ${fmtUpdated(DATA.meta.lastUpdated)}`;
+  const age = (Date.now() - Date.parse(DATA.meta.lastUpdated)) / 36e5, stale = $('#stale');
+  stale.hidden = !(age > STALE_HOURS);
+  if (!stale.hidden) stale.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 14H1Z" fill="var(--warn)"/><path d="M8 6v4M8 11.5v1" stroke="#101418" stroke-width="1.6"/></svg>Data is ${plural(Math.floor(age / 24) || 1, 'day')} old: the 7:00 AM refresh may have failed`;
+  $('#foot-note').textContent = DATA.meta.footerNote || 'Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST.';
+  $('#foot-method').textContent = DATA.meta.method || '';
+  $('#foot-origin').textContent = `Data source: ${origin}. Refresh schedule: ${DATA.meta.refresh || 'daily at 7:00 AM Eastern'}. Not affiliated with any company shown.`;
+}
+
+/* ---------- view pieces ---------- */
+function tabsNav() {
+  const nav = $('#tabs');
+  nav.innerHTML = DATA.tabs.map(t => `<a class="tab" href="#${esc(t.id)}"${t.id === state.tab ? ' aria-current="page"' : ''}>${esc(t.label)}</a>`).join('');
+  const cur = $('.tab[aria-current]', nav);
+  if (cur) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 16;
+}
+
+function intro(tab) {
+  return `<section class="intro">
+    <h1>${esc(tab.headline || tab.label)}</h1>
+    ${tab.summary ? `<p class="lede">${esc(tab.summary)}</p>` : ''}
+    <p class="window">${esc(tab.label)} · coverage window ${fmtDate(S.start)} – ${fmtDate(S.end)} (${S.win} days) · all figures approximate</p>
+  </section>`;
+}
+
+function kpis(tab) {
+  const dir = S.cur > S.prev ? 'up' : S.cur < S.prev ? 'down' : 'flat';
+  const pct = S.prev ? Math.round((S.cur - S.prev) / S.prev * 100) : null;
+  const tv = `${{up: '↑', down: '↓', flat: '→'}[dir]} ${pct === null ? (S.cur ? 'New' : 'Flat') : (pct > 0 ? '+' : '') + pct + '%'}`;
+  const srcs = m => (m?.sources || []).map(s => link(s.url, esc(s.label))).join('');
+  const card = (cls, title, v, note, src, aria) => `<div class="kpi ${cls}"><h2>${title}</h2><div class="v"${aria ? ` aria-label="${esc(aria)}"` : ''}>${v}</div><p class="note">${note}</p><div class="src">${src}</div></div>`;
+  return `<section class="kpis" aria-label="Key metrics">
+    ${card('hero', 'Total mentions', S.items.length, `Items in the coverage list, last ${S.win} days`, `<button class="linkbtn" type="button" data-act="list">See all ${S.items.length} items</button>`)}
+    ${card('', 'Total reach (approx.)', tab.reach ? '≈ ' + compact(tab.reach.value) : 'n/a', esc(tab.reach?.note || ''), srcs(tab.reach))}
+    ${card('', 'Social media echo (approx.)', tab.socialEcho ? '≈ ' + compact(tab.socialEcho.value) : 'n/a', esc(tab.socialEcho?.note || ''), srcs(tab.socialEcho))}
+    ${card('', 'Trend, 7 days', tv, `${plural(S.cur, 'mention')} in the last 7 days vs ${S.prev} in the 7 days before`, `<button class="linkbtn" type="button" data-f="recent|7">See this week's items</button>`, `Trend ${dir}${pct === null ? '' : ' ' + Math.abs(pct) + ' percent'}`)}
+  </section>`;
+}
+
+function trendChart() {
+  const max = Math.max(...S.trend.map(t => t.n)), top = Math.max(2, Math.ceil(max / 2) * 2);
+  const ticks = [0, top / 2, top];
+  const peak = S.trend.findIndex(t => t.n === max);
+  const cols = S.trend.map((t, i) => {
+    const label = `${weekday(t.d)} ${fmtDate(t.d, false)}: ${plural(t.n, 'mention')}`;
+    return `<button class="col" type="button" data-f="date|${t.d}" data-tip="${esc(label)}" aria-label="${esc(label)}"><span class="cap">${t.n && (i === 6 || i === peak) ? t.n : ''}</span><span class="b" style="height:${t.n / top * 100}%"></span></button>`;
+  }).join('');
+  return `<figure class="fig">
+    <figcaption><h3>Mentions, last 7 days</h3><p>Items per day by publication date (Eastern). Select a day to list its items.</p></figcaption>
+    <div class="plot">${ticks.map(v => `<div class="gl" style="bottom:${v / top * 100}%"><span>${v}</span></div>`).join('')}<div class="cols">${cols}</div></div>
+    <div class="xl" aria-hidden="true">${S.trend.map(t => `<span><span>${weekday(t.d)}</span><span>${Number(t.d.slice(8))}</span></span>`).join('')}</div>
+    <p class="from">Source: dated items in the <button class="linkbtn" type="button" data-act="list">coverage list</button>.</p>
+  </figure>`;
+}
+
+function sentimentChart() {
+  const tot = S.items.length;
+  return `<figure class="fig">
+    <figcaption><h3>Sentiment</h3><p>Share of items by headline tone. Select a bar to list those items.</p></figcaption>
+    <div class="rows">${S.sentiment.map(s => `<button class="row" type="button" data-f="sentiment|${s.k}" data-tip="${esc(`${s.l}: ${s.n} of ${tot} items`)}">
+      <span class="rl"><span class="dot s-${s.k}"></span>${s.l}<small>${plural(s.n, 'item')}</small></span>
+      <span class="track"><span class="fill s-${s.k}" style="width:${s.p}%"></span></span>
+      <span class="rv">${s.p}%</span></button>`).join('')}</div>
+    <p class="from">Source: each item's tone is shown on it in the <button class="linkbtn" type="button" data-act="list">coverage list</button>.</p>
+  </figure>`;
+}
+
+function segChart(title, sub, parts, type, from) {
+  const blocks = parts.filter(p => p.n).map(p => `<button class="part c${p.i + 1}" type="button" style="flex-grow:${p.n}" data-f="${type}|${p.k}" data-tip="${esc(`${p.l}: ${plural(p.n, 'item')} (${p.p}%)`)}" aria-label="${esc(`${p.l}: ${plural(p.n, 'item')}, ${p.p}%`)}">${p.p >= 14 ? p.p + '%' : ''}</button>`).join('');
+  return `<figure class="fig">
+    <figcaption><h3>${title}</h3><p>${sub}</p></figcaption>
+    <div class="seg">${blocks || '<span class="muted">No items in window</span>'}</div>
+    <ul class="legend">${parts.map(p => `<li><span class="sw c${p.i + 1}"></span>${p.l}: <b>${plural(p.n, 'item')}</b>${p.n && p.p < 14 ? ` (${p.p}%)` : ''}</li>`).join('')}</ul>
+    <p class="from">${from}</p>
+  </figure>`;
+}
+
+function tables() {
+  const t = (cap, head, rows) => `<table><caption>${cap}</caption><thead><tr>${head.map((h, i) => `<th${i ? ' class="n"' : ''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const g = arr => arr.map(x => [x.l, x.n, x.p + '%']);
+  return `<details><summary>Show the chart data as tables</summary><div class="tables">
+    ${t('Mentions by day', ['Day', 'Mentions'], S.trend.map(x => [`${weekday(x.d)} ${fmtDate(x.d, false)}`, x.n]))}
+    ${t('Sentiment', ['Tone', 'Items', 'Share'], g(S.sentiment))}
+    ${t('Platform', ['Platform', 'Items', 'Share'], g(S.platform))}
+    ${t('Country', ['Country', 'Items', 'Share'], g(S.country))}
+  </div></details>`;
+}
+
+function keywords(tab) {
+  const k = tab.keywords || {};
+  return `<section class="sec"><div class="sec-h"><h2>Top keywords</h2><p>Terms drawn from the listed headlines and summaries. The number is how many items mention it; select a chip to list them.</p></div>
+  <div class="kw">${SENTS.map(([key, lab]) => {
+    const list = (k[key] || []).slice(0, 10);
+    return `<div><h3><span class="dot s-${key}"></span>${lab}<small>${list.length >= 10 ? 'top 10' : `${list.length} found in this window`}</small></h3><div class="chips">${list.map(w => {
+      const n = S.items.filter(i => matches(i, {type: 'kw', value: w})).length;
+      return `<button class="chip s-${key}${n ? '' : ' zero'}" type="button" data-f="kw|${esc(w)}" aria-pressed="false" data-tip="${esc(`${plural(n, 'item')} mention “${w}”`)}">${esc(w)}<span class="n">${n}</span></button>`;
+    }).join('') || '<span class="muted">None in this window</span>'}</div></div>`;
+  }).join('')}</div></section>`;
+}
+
+function facts(f) {
+  return `<section class="sec"><div class="sec-h"><h2>${esc(f.title || 'Key figures')}</h2><p>${esc(f.note || '')}</p></div>
+  <div class="facts">${(f.items || []).map(x => `<div class="fact"><span class="fl">${esc(x.label)}</span><span class="fv">${esc(x.value)}</span>${x.note ? `<p>${esc(x.note)}</p>` : ''}<p class="fs">${link(x.url, esc(x.outlet || 'Source'))}${x.date ? ' · ' + dateTxt(x) : ''}</p></div>`).join('')}</div></section>`;
+}
+
+function contracts(c) {
+  const items = [...(c.items || [])].sort((a, b) => b.valueUSD - a.valueUSD), max = Math.max(1, ...items.map(i => i.valueUSD || 0));
+  return `<section class="sec"><div class="sec-h"><h2>${esc(c.title || 'Contract values')}</h2><p>${esc(c.note || '')}</p></div>
+  <ul class="legend" style="margin-bottom:6px"><li><span class="sw" style="background:var(--s1)"></span>Signed</li><li><span class="sw" style="background:var(--pot)"></span>Potential (follow-on or target)</li></ul>
+  ${items.map(x => {
+    const val = `${x.qualifier ? x.qualifier + ' ' : ''}${usd(x.valueUSD)}`;
+    return `<div class="crow"><div class="cl"><b>${esc(x.label)}</b><small>${link(x.url, esc(x.outlet || 'Source'))} · ${dateTxt(x)} · ${x.status === 'potential' ? 'Potential' : 'Signed'}</small></div>
+    <span class="track" data-tip="${esc(`${x.label}: ${val} (${x.status})`)}"><span class="fill ${x.status === 'potential' ? 'potential' : ''}" style="width:${(x.valueUSD || 0) / max * 100}%"></span></span>
+    <span class="rv">${esc(val)}</span></div>`;
+  }).join('')}</section>`;
+}
+
+function board(tab) {
+  const rows = (tab.companies || []).map(c => {
+    const its = S.items.filter(i => (i.companies || []).includes(c.id)).sort(byDate);
+    return {c, n: its.length, latest: its[0]};
+  }).sort((a, b) => b.n - a.n);
+  const max = Math.max(1, ...rows.map(r => r.n));
+  return `<section class="sec"><div class="sec-h"><h2>Competitor board</h2><p>Mentions per company in the window, with the latest item. Select a company to list its coverage.</p></div>
+  <div class="board"><div class="brow head"><span>Company</span><span>Mentions in window</span><span>Latest coverage</span></div>
+  ${rows.map(r => {
+    const bg = r.c.background, latest = r.latest
+      ? `${link(r.latest.url, esc(r.latest.title))}<small>${esc(r.latest.outlet)} · ${dateTxt(r.latest)}</small>`
+      : bg ? `${link(bg.url, esc(bg.title))}<small>${esc(bg.outlet)} · ${dateTxt(bg)} · before this window</small>` : '<span class="muted">No coverage found in this window</span>';
+    return `<div class="brow"><button class="bname" type="button" data-f="company|${esc(r.c.id)}"${r.n ? '' : ' disabled'}><b>${esc(r.c.name)}</b><small>${esc(r.c.ticker || '')}</small></button>
+      <div class="bbar" data-tip="${esc(`${r.c.name}: ${plural(r.n, 'mention')}`)}"><span class="track">${r.n ? `<span class="fill" style="width:${r.n / max * 100}%"></span>` : ''}</span><span class="rv">${r.n}</span></div>
+      <div class="blatest">${latest}</div></div>`;
+  }).join('')}</div></section>`;
+}
+
+function stories(tab) {
+  const list = tab.keyStories || [];
+  if (!list.length) return '';
+  return `<section class="sec"><div class="sec-h"><h2>Key stories</h2><p>The stories behind this tab, each with an article to verify it.</p></div>
+  <ol class="stories">${list.map(s => `<li class="story"><span class="dot s-${esc(s.sentiment)}" role="img" aria-label="${esc(L[s.sentiment] || 'Unrated')}"></span><div>${link(s.url, esc(s.title))}<small>${esc(s.outlet)} · ${dateTxt(s)}</small></div></li>`).join('')}</ol></section>`;
+}
+
+function coverage(tab) {
+  const dp = tab.dataPages || [];
+  return `<section class="sec" id="cov"><div class="sec-h"><h2>Coverage list</h2><p>${plural(S.items.length, 'item')} counted in this window; ${S.pr} of them are syndicated company press releases, so weigh their tone accordingly.</p></div>
+  <div class="cov-bar"><label class="sr" for="cov-q">Search the coverage list</label><input id="cov-q" type="search" placeholder="Search titles, outlets and summaries" value="${esc(state.q)}"><span id="cov-filter"></span><span id="cov-status" class="muted" role="status"></span></div>
+  <ul class="list" id="cov-list"></ul>
+  ${dp.length ? `<h3 class="dp-h">Quote and data pages used for verification (not counted as mentions)</h3><ul class="dp">${dp.map(d => `<li>${link(d.url, `${esc(d.outlet)}: ${esc(d.label)}`)}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+
+function item(i) {
+  const counted = inWindow(i, S.start, S.end);
+  return `<li class="item${counted ? '' : ' out'}"><div class="when">${dateTxt(i, false)}</div><div>
+    <p class="t">${link(i.url, esc(i.title))}</p>
+    ${i.summary ? `<p class="sum">${esc(i.summary)}</p>` : ''}
+    <p class="tags"><span><span class="dot s-${esc(i.sentiment)}"></span>${L[i.sentiment] || 'Unrated'}</span><span>${esc(i.outlet)}</span><span>${L[i.platform] || 'Other'}</span><span>${L[i.country] || 'Other'}</span><span class="kind">${KINDS[i.kind] || 'Article'}</span>${counted ? '' : '<span class="kind">Outside window, not counted</span>'}</p>
+  </div></li>`;
+}
+
+/* ---------- render ---------- */
+function renderView() {
+  const tab = curTab(), view = $('#view');
+  if (!tab) { view.innerHTML = '<section class="intro"><h1>No data loaded</h1><p class="lede">The data block in this file is empty or invalid. Run the refresh script, or paste data below.</p></section>'; return; }
+  state.tab = tab.id;
+  S = stats(tab);
+  tabsNav();
+  view.innerHTML = [
+    intro(tab), kpis(tab),
+    `<section class="sec"><div class="two">${trendChart()}${sentimentChart()}</div></section>`,
+    `<section class="sec"><div class="two">${segChart('Mentions by platform', 'Where the items appeared.', S.platform, 'platform', 'Source: each item is tagged in the coverage list.')}${segChart('Coverage by country', "By the outlet's headquarters (approximate).", S.country, 'country', 'Source: each item is tagged in the coverage list.')}</div>${tables()}</section>`,
+    keywords(tab),
+    tab.facts ? facts(tab.facts) : '', tab.contracts ? contracts(tab.contracts) : '', tab.companies ? board(tab) : '',
+    stories(tab), coverage(tab)
+  ].join('');
+  renderList();
+}
+
+function renderList() {
+  const tab = curTab(), list = $('#cov-list');
+  if (!tab || !list) return;
+  const q = state.q.trim().toLowerCase();
+  const all = [...(tab.coverage || [])].sort(byDate);
+  const shown = all.filter(i => matches(i, state.filter) && (!q || `${i.title} ${i.summary} ${i.outlet}`.toLowerCase().includes(q)));
+  list.innerHTML = shown.length ? shown.map(item).join('') : '<li class="empty">No items match. <button class="linkbtn" type="button" data-act="clear">Clear the filter and search</button></li>';
+  $('#cov-status').textContent = `Showing ${shown.length} of ${all.length}`;
+  $('#cov-filter').innerHTML = state.filter ? `<span class="pill">${esc(state.filter.label)}<button type="button" data-act="clear" aria-label="Clear filter">×</button></span>` : '';
+  document.querySelectorAll('#view [data-f]').forEach(b => {
+    const on = !!state.filter && b.dataset.f === state.filter.key;
+    b.classList.toggle('on', on);
+    if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function setFilter(key) {
+  if (state.filter?.key === key) state.filter = null;
+  else { const at = key.indexOf('|'), type = key.slice(0, at), value = key.slice(at + 1); state.filter = {key, type, value, label: filterLabel(type, value)}; }
+  renderList();
+  toList();
+}
+function toList() { $('#cov')?.scrollIntoView({behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start'}); }
+
+function route() {
+  if (!state.unlocked) return;
+  const id = decodeURIComponent(location.hash.slice(1));
+  const tab = DATA.tabs.find(t => t.id === id) || DATA.tabs[0];
+  const changed = !!tab && tab.id !== state.tab;
+  if (changed) { state.filter = null; state.q = ''; }
+  state.tab = tab?.id || null;
+  renderView();
+  if (changed) scrollTo(0, 0);
+}
+
+function unlock() {
+  state.unlocked = true;
+  $('#gate').hidden = true;
+  $('#app').hidden = false;
+  route();
+}
+
+/* newer data.json beside this file wins (only when served over http/https) */
+async function loadExternal() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch('data.json', {cache: 'no-store'});
+    if (!r.ok) return;
+    const d = await r.json();
+    if (valid(d) && Date.parse(d.meta.lastUpdated) > Date.parse(DATA.meta.lastUpdated || 0)) {
+      DATA = d; origin = 'data.json (newer than the embedded copy)';
+      paintChrome();
+      if (state.unlocked) renderView();
+    }
+  } catch { /* stay on embedded data */ }
+}
+
+/* ---------- events ---------- */
+$('#gate-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const pw = $('#pw');
+  if (pw.value === PASSWORD) { pw.value = ''; $('#gate-err').hidden = true; unlock(); $('#view').focus({preventScroll: true}); }
+  else { $('#gate-err').hidden = false; pw.select(); }
+});
+addEventListener('hashchange', route);
+$('#view').addEventListener('click', e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { setFilter(f.dataset.f); return; }
+  const a = e.target.closest('[data-act]');
+  if (!a) return;
+  if (a.dataset.act === 'list') { state.filter = null; renderList(); toList(); }
+  if (a.dataset.act === 'clear') { state.filter = null; state.q = ''; const q = $('#cov-q'); if (q) q.value = ''; renderList(); }
+});
+$('#view').addEventListener('input', e => { if (e.target.id === 'cov-q') { state.q = e.target.value; renderList(); } });
+
+const tip = $('#tip');
+const showTip = el => {
+  tip.textContent = el.dataset.tip; tip.hidden = false;
+  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 8)), y = r.top - h - 8;
+  if (y < 8) y = r.bottom + 8;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+};
+document.addEventListener('pointerover', e => { const el = e.target.closest?.('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('pointerout', e => { if (e.target.closest?.('[data-tip]')) tip.hidden = true; });
+document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-tip]'); if (el) showTip(el); else tip.hidden = true; });
+addEventListener('scroll', () => { tip.hidden = true; }, {passive: true});
+
+$('#json-apply').addEventListener('click', () => {
+  const msg = $('#json-msg');
+  try {
+    const d = JSON.parse($('#json-in').value);
+    if (!valid(d)) throw new Error('shape');
+    DATA = d; origin = 'pasted JSON (this browser only)';
+    paintChrome(); route();
+    msg.textContent = 'Applied.';
+  } catch { msg.textContent = 'That is not valid dashboard JSON (needs meta.lastUpdated and tabs with coverage arrays).'; }
+});
+$('#json-copy').addEventListener('click', () => {
+  const msg = $('#json-msg');
+  navigator.clipboard.writeText(JSON.stringify(DATA, null, 2)).then(() => { msg.textContent = 'Copied.'; }, () => { msg.textContent = 'The browser blocked copying.'; });
+});
+
+addEventListener('claude:export', e => {
+  const tab = curTab();
+  if (!state.unlocked || !tab) return;
+  e.detail?.setRows?.('#cov-list', [...tab.coverage].sort(byDate).map(i => ({Date: i.date || '', Title: i.title, Outlet: i.outlet, Link: i.url, Sentiment: L[i.sentiment] || '', Platform: L[i.platform] || '', Country: L[i.country] || '', Type: KINDS[i.kind] || '', Summary: i.summary || ''})));
+});
+
+const topRO = new ResizeObserver(() => document.documentElement.style.setProperty('--toph', $('.top').offsetHeight + 'px'));
+topRO.observe($('.top'));
+
+/* keep the unlocked view across live reloads (never stores the password) */
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({unlocked: state.unlocked, filter: state.filter, q: state.q}));
+const start = saved => {
+  paintChrome();
+  if (saved?.unlocked) {
+    unlock();
+    if (saved.filter && saved.filter.key) state.filter = saved.filter;
+    if (saved.q) { state.q = saved.q; const q = $('#cov-q'); if (q) q.value = saved.q; }
+    renderList();
+  }
+  loadExternal();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>
