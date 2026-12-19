@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-18T12:26:55-05:00",
+    "lastUpdated": "2026-12-19T07:04:10-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -573,6 +573,40 @@
           "sentiment": "negative",
           "kind": "article",
           "summary": "Automated stock-move note; it names no specific catalyst."
+        },
+        {
+          "title": "ZenaTech (NASDAQ: ZENA) Reports C$20M in Expected Fiscal 2027 Revenue From Signed Contracts",
+          "outlet": "GoInvest",
+          "url": "https://goinvest.com/2026/12/18/zenatech-nasdaq-zena-reports-c20m-in-expected-fiscal-2027-revenue-from-signed-contracts/",
+          "date": "2026-12-18",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Syndicated release: contracts signed by Dec 16 should bring about C$20M of fiscal 2027 revenue, 20% of the C$100M target; not yet recognized revenue."
+        },
+        {
+          "title": "Why ZenaTech, Inc.'s (ZENA) Stock Is Up 10.26%",
+          "outlet": "AAII",
+          "url": "https://www.aaii.com/investingideas/article/530901-why-zenatech-inc8217s-zena-stock-is-up-1026",
+          "date": "2026-08-22",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "Automated stock-move note; it put the Aug 21 close near US$2.03, up about 59% for the month."
+        },
+        {
+          "title": "ZenaTech Inc. (ZENA) News – 2026-08-07",
+          "outlet": "StocksToTrade",
+          "url": "https://stockstotrade.com/news/zenatech-inc-zena-news-2026_08_07/",
+          "date": "2026-08-07",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "summary": "ZENA jumped about 14.5% on Aug 7 after sliding from about US$1.64 on Jul 22 to roughly US$1.27–1.30 in early August."
         }
       ],
       "dataPages": [
@@ -742,6 +776,24 @@
             "date": "2026-11-10",
             "outlet": "GlobeNewswire",
             "url": "https://www.globenewswire.com/news-release/2026/11/10/3399384/0/en/zenatech-s-drone-as-a-service-wins-three-new-mid-atlantic-dot-survey-contracts-bringing-department-of-transportation-work-to-over-500-000-in-revenue-over-eight-projects.html"
+          },
+          {
+            "label": "Energy-sector expected follow-on",
+            "valueUSD": 476000,
+            "qualifier": "≈",
+            "status": "potential",
+            "date": "2026-11-17",
+            "outlet": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/business/others/zena-tech-secures-energy-sector-survey-contracts-representing-nearly-c-1-million-in-project-work-through-its-drone-as-a-service-business/cNbaxliR9WY"
+          },
+          {
+            "label": "Energy-sector surveys, two customers",
+            "valueUSD": 184000,
+            "qualifier": "≈",
+            "status": "signed",
+            "date": "2026-11-17",
+            "outlet": "Stocktwits",
+            "url": "https://stocktwits.com/news-articles/business/others/zena-tech-secures-energy-sector-survey-contracts-representing-nearly-c-1-million-in-project-work-through-its-drone-as-a-service-business/cNbaxliR9WY"
           },
           {
             "label": "Solar school and municipal awards",
@@ -1228,6 +1280,29 @@
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "Company estimate of more than 25 eight-hour field days saved per 100-acre survey; internal figures, not independently verified."
+        },
+        {
+          "title": "ZenaTech Secures Energy Sector Survey Contracts Representing Nearly C$1 Million in Project Work Through Its Drone as a Service Business",
+          "outlet": "Stocktwits",
+          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-secures-energy-sector-survey-contracts-representing-nearly-c-1-million-in-project-work-through-its-drone-as-a-service-business/cNbaxliR9WY",
+          "date": "2026-11-17",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "DaaS unit signed about C$270K of survey work with a Canadian oil and gas producer and an energy infrastructure firm, with about C$700K more expected; not yet revenue."
+        },
+        {
+          "title": "How AI is powering an emerging drone-as-a-service network",
+          "outlet": "FinancialContent (Brandpoint)",
+          "url": "https://www.financialcontent.com/article/brandpoint-2026-12-15-how-ai-is-powering-an-emerging-drone-as-a-service-network",
+          "date": "2026-12-15",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Sponsored feature on AI-driven Drone as a Service for surveys and inspections, citing a 45-location network and terrain-modelling software still in testing."
         }
       ],
       "dataPages": [
@@ -2294,6 +2369,83 @@
             "UMAC",
             "RCAT"
           ]
+        },
+        {
+          "title": "Drone Stocks Slide as Risk Appetite Fades: Unusual Machines Tumbles 9%, Red Cat Falls 7%, Ondas Declines 5%",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/08/24/drone-stocks-slide-as-risk-appetite-fades-unusual-machines-tumbles-9-red-cat-falls-7-ondas-declines-5/",
+          "date": "2026-08-24",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "UMAC",
+            "RCAT",
+            "ONDS",
+            "KTOS",
+            "AVAV"
+          ],
+          "summary": "Drone names fell without company news: Unusual Machines −9%, Red Cat −7%, Kratos −6%, Ondas and AeroVironment −5%."
+        },
+        {
+          "title": "3 Drone Defense Stocks to Buy in July",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/07/18/3-drone-defense-stocks-to-buy-in-july/",
+          "date": "2026-07-18",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "KTOS",
+            "AVAV"
+          ],
+          "summary": "Buy-list piece after a slump, with Kratos near US$47 on Jul 17 and both Kratos and AeroVironment down roughly 40% year to date."
+        },
+        {
+          "title": "Red Cat Just Dropped 26% in a Month: Are Drone Stocks Like RCAT, Ondas, Redwire, and AeroVironment Out of Fuel?",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/07/22/red-cat-just-dropped-26-in-a-month-are-drone-stocks-like-rcat-ondas-redwire-and-aerovironment-out-of-fuel/",
+          "date": "2026-07-22",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT",
+            "ONDS",
+            "AVAV"
+          ],
+          "summary": "Red Cat traded near US$7.86 after a 26% four-week drop; Ondas bounced on orders and AeroVironment held up on an Army contract."
+        },
+        {
+          "title": "UK Picks Anduril to Develop Wingman Drone for British Army Apaches",
+          "outlet": "AIAA",
+          "url": "https://aiaa.org/2026/12/10/uk-picks-anduril-to-develop-wingman-drone-for-british-army-apaches/",
+          "date": "2026-12-10",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ANDURIL"
+          ],
+          "summary": "Anduril UK was chosen to develop a 'loyal wingman' drone to fly alongside British Army Apache helicopters."
+        },
+        {
+          "title": "Kratos Receives Approximately $200M Funding for Hypersonic System Related Programs",
+          "outlet": "ASDNews",
+          "url": "https://asdnews.com/news/defense/2026/12/14/kratos-receives-approximately-200m-funding-hypersonic-system-related-programs",
+          "date": "2026-12-14",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "companies": [
+            "KTOS"
+          ],
+          "summary": "Kratos said it received about US$200M in added anticipated funding for unnamed hypersonic and national security programs, after about US$400M in July."
         }
       ],
       "dataPages": [
