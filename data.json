@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-21T07:01:51-05:00",
+    "lastUpdated": "2026-12-22T07:00:51-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -681,6 +681,39 @@
           "sentiment": "neutral",
           "kind": "article",
           "summary": "Chardan began coverage at Neutral with a US$0.35 price target, one of seven drone-sector initiations."
+        },
+        {
+          "title": "ZenaTech (NASDAQ:ZENA) Now Covered by Analysts at Chardan Capital",
+          "outlet": "MarketBeat",
+          "url": "https://www.marketbeat.com/instant-alerts/analyst-zenatech-nasdaq-zena-now-covered-by-analysts-at-chardan-capital-2026-12-21/",
+          "date": "2026-12-21",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Chardan started at Neutral with a US$0.35 target, about 10% below the prior close; MarketBeat's consensus stays Moderate Buy with an average target of US$2.67."
+        },
+        {
+          "title": "ZenaTech (NASDAQ:ZENA) Now Covered by Analysts at Chardan Capital",
+          "outlet": "Defense World",
+          "url": "https://www.defenseworld.net/2026/12/21/zenatech-nasdaqzena-now-covered-by-analysts-at-chardan-capital.html",
+          "date": "2026-12-21",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Automated copy of the MarketBeat note on Chardan's Neutral initiation and US$0.35 target."
+        },
+        {
+          "title": "Why ZenaTech, Inc.’s (ZENA) Stock Is Down 5.44%",
+          "outlet": "AAII",
+          "url": "https://www.aaii.com/investingideas/article/548140-why-zenatech-inc8217s-zena-stock-is-down-544",
+          "date": "2026-10-22",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Automated stock-move note on a 5.44% drop as ZENA slid toward US$1 in October."
         }
       ],
       "dataPages": [
@@ -730,7 +763,7 @@
       "id": "drones",
       "label": "ZenaDrone / DaaS / Clients",
       "headline": "Acquisitions, survey contracts and defense tests drive the DaaS story",
-      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 24 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027.",
+      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 25 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027.",
       "reach": {
         "value": 4500000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -1097,17 +1130,6 @@
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "The ZenaWorx release on the $ZENA Stocktwits news feed."
-        },
-        {
-          "title": "ZenaTech Expands Drone as a Service Platform with 24th Acquisition, Adding Green Earth Powerwashing Franchise Network",
-          "outlet": "BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/press-releases/2026/06/23/zenatech-expands-drone-as-a-service-platform-with-24th-acquisition-adding-green-earth-powerwashing-franchise-network/",
-          "date": "2026-06-23",
-          "platform": "news",
-          "country": "CA",
-          "sentiment": "positive",
-          "kind": "press-release",
-          "summary": "Florida power-washing franchise network; the company's eighth acquisition in Florida."
         },
         {
           "title": "ZenaTech Closes 25th Acquisition with Alberta, Canada-Based Velocity Geomatics Inc., Expanding Drone as a Service into Environmental and Regulatory Services in the Oil and Gas Sector",
@@ -2677,6 +2699,48 @@
             "ONDS"
           ],
           "summary": "Small drone stocks fell after a report that the Pentagon is talking to GM and Ford about drone production; Red Cat traded near US$1.73."
+        },
+        {
+          "title": "Ondas Jumps 11% as Oppenheimer Calls the Army's DZYNE Counter-Drone Pick a 'Massive Win,' Putting It on Track to Snap a Three-Month Losing Streak",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/21/ondas-jumps-11-as-oppenheimer-calls-the-armys-dzyne-counter-drone-pick-a-massive-win-putting-it-on-track-to-snap-a-three-month-losing-streak/",
+          "date": "2026-12-21",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Ondas rose about 11% after Oppenheimer called the Army's DZYNE counter-drone award a 'massive win'."
+        },
+        {
+          "title": "Ondas Jumps 10%, Extending Its Rally After Its DZYNE Unit Won an Army Counter-Drone Contract Worth Up to $500 Million. The Stock Is Still Down 47% This Year",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/21/ondas-jumps-10-extending-its-rally-after-its-dzyne-unit-won-an-army-counter-drone-contract-worth-up-to-500-million-the-stock-is-still-down-47-this-year/",
+          "date": "2026-12-21",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Ondas extended its rally about 10% on the DZYNE Army award but was still down about 47% for 2026."
+        },
+        {
+          "title": "Razon Group, Canadian drone maker plan Philippine manufacturing venture",
+          "outlet": "Context.ph",
+          "url": "https://context.ph/2026/11/17/razon-group-canadian-drone-maker-plan-philippine-manufacturing-venture/",
+          "date": "2026-11-17",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "DPRO"
+          ],
+          "summary": "Draganfly and Razon Group's Prime Strategic Holdings signed an exclusive framework for a Philippine drone-manufacturing joint venture; final agreements are still pending."
         }
       ],
       "dataPages": [
