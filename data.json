@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-22T07:00:51-05:00",
+    "lastUpdated": "2026-12-23T07:01:37-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -708,12 +708,23 @@
           "title": "Why ZenaTech, Inc.’s (ZENA) Stock Is Down 5.44%",
           "outlet": "AAII",
           "url": "https://www.aaii.com/investingideas/article/548140-why-zenatech-inc8217s-zena-stock-is-down-544",
-          "date": "2026-10-22",
+          "date": "2026-09-30",
           "platform": "news",
           "country": "US",
           "sentiment": "negative",
           "kind": "article",
-          "summary": "Automated stock-move note on a 5.44% drop as ZENA slid toward US$1 in October."
+          "summary": "Automated stock-move note on a 5.44% one-day drop on Sep 30, the day after the Q2 results."
+        },
+        {
+          "title": "ZenaTech Files Early Warning Report Pursuant to National Instrument 61-103",
+          "outlet": "Webull (Newsfile)",
+          "url": "https://www.webull.com/news/15553736414258176",
+          "date": "2026-09-10",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "press-release",
+          "summary": "Early-warning filing says ZenaTech's acquiring entity bought shares of TSXV-listed Boardwalktech Software."
         }
       ],
       "dataPages": [
@@ -763,7 +774,7 @@
       "id": "drones",
       "label": "ZenaDrone / DaaS / Clients",
       "headline": "Acquisitions, survey contracts and defense tests drive the DaaS story",
-      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 25 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027.",
+      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 25 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027. A Dec 22 release pitched ZenaDrone for the Pentagon's projected US$11.7B drone plan, though no contract award was announced.",
       "reach": {
         "value": 4500000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -1432,6 +1443,29 @@
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "Ireland's aviation authority cleared ZenaTech to run drone-based crop and soil nutrient application services."
+        },
+        {
+          "title": "ZenaTech (Nasdaq: ZENA) Highlights ZenaDrone Defense Opportunities Under Pentagon's $11.7 Billion Plan",
+          "outlet": "GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/12/22/3426000/0/en/zenatech-nasdaq-zena-highlights-zenadrone-defense-opportunities-under-pentagon-s-11-7-billion-plan.html",
+          "date": "2026-12-22",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Company release pitching ZenaDrone's U.S. defense drones for the Pentagon's projected US$11.7B drone plan."
+        },
+        {
+          "title": "ZenaTech highlights Pentagon drone funding amid no contract award",
+          "outlet": "Investing.com",
+          "url": "https://in.investing.com/news/stock-market-news/zenatech-highlights-pentagon-drone-funding-amid-no-contract-award-93CH-5769943",
+          "date": "2026-12-22",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Notes that ZenaTech's Pentagon release announced no contract award or selection under the Drone Dominance program."
         }
       ],
       "dataPages": [
@@ -2741,6 +2775,23 @@
             "DPRO"
           ],
           "summary": "Draganfly and Razon Group's Prime Strategic Holdings signed an exclusive framework for a Philippine drone-manufacturing joint venture; final agreements are still pending."
+        },
+        {
+          "title": "Unusual Machines Climbs 7% as CEO Buys 100,000 Shares Ahead of Investor Day; Red Cat and Ondas Slide 2%",
+          "outlet": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/unusual-machines-climbs-7-ceo-140903179.html",
+          "date": "2026-12-01",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "UMAC",
+            "RCAT",
+            "ONDS"
+          ],
+          "summary": "Unusual Machines rose about 7% after its CEO bought 100,000 shares (about US$1M) before the Dec 3 investor day; Red Cat and Ondas slipped 2%."
         }
       ],
       "dataPages": [
