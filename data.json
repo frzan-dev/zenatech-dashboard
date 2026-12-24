@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-23T07:01:37-05:00",
+    "lastUpdated": "2026-12-24T07:01:00-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -1412,17 +1412,6 @@
           "summary": "Sponsored feature on AI-driven Drone as a Service for surveys and inspections, citing a 45-location network and terrain-modelling software still in testing."
         },
         {
-          "title": "ZenaTech Advances IQ Nano Indoor Drone Platform with New AI-Enabled LED Camera System for Commercial and Defense Inventory and Security Applications",
-          "outlet": "BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/press-releases/2026/06/25/zenatech-advances-iq-nano-indoor-drone-platform-with-new-ai-enabled-led-camera-system-for-commercial-and-defense-inventory-and-security-applications/",
-          "date": "2026-06-25",
-          "platform": "news",
-          "country": "CA",
-          "sentiment": "positive",
-          "kind": "press-release",
-          "summary": "Adds an AI-enabled LED camera system to the IQ Nano indoor drone for inventory and security work."
-        },
-        {
           "title": "ZenaTech's ZenaDrone Advances Defense Drone Portfolio with Initial IQ Sphere Prototype for Autonomous GPS-Denied Inspections, Surveillance and Reconnaissance Missions",
           "outlet": "BNN Bloomberg",
           "url": "https://www.bnnbloomberg.ca/press-releases/2026/07/07/zenatechs-zenadrone-advances-defense-drone-portfolio-with-initial-iq-sphere-prototype-for-autonomous-gps-denied-inspections-surveillance-and-reconnaissance-missions/",
@@ -1490,7 +1479,7 @@
       "id": "competitors",
       "label": "Competitors",
       "headline": "Record drone sales, then a Gauntlet II sell-off",
-      "summary": "Six months of peer coverage: record Q2 results at Ondas, Red Cat, Unusual Machines and Kratos, and big deals (Ondas–DZYNE, Axon–Skydio, Anduril's Arsenal-2 shipyard). In November, Red Cat pulled its 2026 target after Gauntlet II and drone stocks sold off; December brought AeroVironment's record quarter, an Army counter-drone contract worth up to US$500M for Ondas's DZYNE unit, and gains on an FAA waiver and Pentagon drone funding.",
+      "summary": "Six months of peer coverage: record Q2 results at Ondas, Red Cat, Unusual Machines and Kratos, and big deals (Ondas–DZYNE, Axon–Skydio, Anduril's Arsenal-2 shipyard). In November, Red Cat pulled its 2026 target after Gauntlet II and drone stocks sold off; December brought AeroVironment's record quarter, an Army counter-drone contract worth up to US$500M for Ondas's DZYNE unit, and gains on an FAA waiver and Pentagon drone funding: by Dec 22, AeroVironment was up about 61% over 30 days, though most peers remain well down for 2026.",
       "reach": {
         "value": 12000000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -2792,6 +2781,37 @@
             "ONDS"
           ],
           "summary": "Unusual Machines rose about 7% after its CEO bought 100,000 shares (about US$1M) before the Dec 3 investor day; Red Cat and Ondas slipped 2%."
+        },
+        {
+          "title": "Drone Stock Tracker: Ondas Lands Counter-Drone Mega Contract and More Sector News",
+          "outlet": "Benzinga",
+          "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64408237/drone-stock-tracker-ondas-lands-counter-drone-mega-contract-and-more-sector-news",
+          "date": "2026-12-23",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS",
+            "AVAV",
+            "RCAT",
+            "KTOS"
+          ],
+          "summary": "Weekly tracker: AeroVironment gained about 61% over 30 days to Dec 22, and Red Cat, Kratos and Ondas each rose more than 25%, helped by Ondas's US$500M DZYNE award."
+        },
+        {
+          "title": "Ondas Is Down 52% This Year. One Analyst Says the Stock Could Quintuple",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/21/ondas-is-down-52-this-year-one-analyst-says-the-stock-could-quintuple/",
+          "date": "2026-12-21",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Ondas is down about 52% for 2026 as its share count grew to about 590M from 381M; Maxim's target implies roughly 410% upside."
         }
       ],
       "dataPages": [
