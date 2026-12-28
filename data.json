@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-27T07:00:14-05:00",
+    "lastUpdated": "2026-12-28T07:01:27-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -13,7 +13,7 @@
       "id": "investment",
       "label": "ZenaTech Investment",
       "headline": "Revenue climbs fast while ZENA sinks below US$1",
-      "summary": "Six months of coverage tracks acquisition-led growth: Q2 revenue up 316%, a C$13.4–14.8M Q3 estimate and a C$100M fiscal 2027 target. Critical items focus on continuing losses (C$22.5M in Q2), the Nasdaq bid-price notice after shares fell under US$1, and Chardan's Neutral initiation with a US$0.35 target. Most items are syndicated company releases.",
+      "summary": "Six months of coverage tracks acquisition-led growth: Q2 revenue up 316%, a C$13.4–14.8M Q3 estimate and a C$100M fiscal 2027 target. Critical items focus on continuing losses (C$22.5M in Q2), dilution from an at-the-market share program raised to US$150M in October, the Nasdaq bid-price notice after shares fell under US$1, and Chardan's Neutral initiation with a US$0.35 target. Most items are syndicated company releases.",
       "reach": {
         "value": 4000000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -85,7 +85,7 @@
           "net loss",
           "no assurance",
           "not IFRS revenue",
-          "down 5.42%"
+          "dilution"
         ]
       },
       "facts": {
@@ -736,6 +736,29 @@
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "Paid-wire feature restating the C$100M fiscal 2027 target, about one-fifth of it expected from signed contracts."
+        },
+        {
+          "title": "ZenaTech Shares Fall After Expanding At-The-Market Stock Offering to up to $150 Million",
+          "outlet": "MarketScreener (MT Newswires)",
+          "url": "https://www.marketscreener.com/news/zenatech-shares-fall-after-expanding-at-the-market-stock-offering-to-up-to-150-million-ce785ddcd88cf026",
+          "date": "2026-10-09",
+          "platform": "news",
+          "country": "other",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Shares fell after ZenaTech doubled its at-the-market share-sale limit to US$150M from US$75M, adding to dilution."
+        },
+        {
+          "title": "ZenaTech (ZENA) Stock Falls -38% in 30 Days on Dilution Concerns",
+          "outlet": "Tickeron",
+          "url": "https://tickeron.com/blogs/zenatech-zena-stock-falls-38-in-30-days-on-dilution-concerns-34842/",
+          "date": "2026-11-11",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "summary": "Ties a slide from about US$1.09 to US$0.68 over 30 days to the expanded US$150M at-the-market offering."
         }
       ],
       "dataPages": [
@@ -2878,6 +2901,40 @@
             "UMAC"
           ],
           "summary": "In the Christmas Eve session Ondas closed up about 10% at US$5.17, Red Cat rose nearly 8% and Unusual Machines 5%, after Ondas detailed the Army counter-drone deal running to 2029."
+        },
+        {
+          "title": "Ondas Soars 10% as Drone Stocks Rally and It Confirms Up to $500 Million Army Contract",
+          "outlet": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/ondas-soars-10-drone-stocks-214042172.html",
+          "date": "2026-12-24",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS",
+            "RCAT",
+            "UMAC",
+            "AVAV"
+          ],
+          "summary": "Ondas jumped about 10% in the Christmas Eve session after formally confirming the Army counter-drone contract; Red Cat rose 8% and Unusual Machines 5% with no news of their own, while AeroVironment slipped about 2%."
+        },
+        {
+          "title": "Red Cat Soars 18% as Beaten-Down Drone Stocks Rebound; Unusual Machines Rises 5%, AeroVironment Climbs 4%",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/11/30/red-cat-soars-18-as-beaten-down-drone-stocks-rebound-unusual-machines-rises-5-aerovironment-climbs-4/",
+          "date": "2026-11-30",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "RCAT",
+            "UMAC",
+            "AVAV"
+          ],
+          "summary": "Red Cat jumped about 18% as beaten-down drone stocks rebounded after the November sell-off; Unusual Machines rose 5% and AeroVironment 4%."
         }
       ],
       "dataPages": [
