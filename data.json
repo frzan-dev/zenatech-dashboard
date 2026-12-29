@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-28T07:01:27-05:00",
+    "lastUpdated": "2026-12-29T07:00:09-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -647,17 +647,6 @@
           "sentiment": "positive",
           "kind": "press-release",
           "summary": "Paid investor-news brief repeating the update: about C$20M of fiscal 2027 revenue is expected from contracts already signed."
-        },
-        {
-          "title": "ZenaTech Reports Annualized Revenue Run Rate of Approximately CAD $33 Million Based on First Quarter 2026 Revenue",
-          "outlet": "Stocktwits",
-          "url": "https://stocktwits.com/news-articles/business/others/zena-tech-reports-annualized-revenue-run-rate-of-approximately-cad-33-million-based-on-first-quarter-2026-revenue/cZ1Q0CiR7is",
-          "date": "2026-06-30",
-          "platform": "news",
-          "country": "US",
-          "sentiment": "positive",
-          "kind": "press-release",
-          "summary": "Annualizes Q1 2026 revenue of C$8.3M into a C$33M run rate; the company says this is not guidance."
         },
         {
           "title": "ZenaTech to Showcase Drone as a Service Growth and ZenaDrone Defense Solutions at Series of US and Global Investor and Defense Events",
@@ -2935,6 +2924,38 @@
             "AVAV"
           ],
           "summary": "Red Cat jumped about 18% as beaten-down drone stocks rebounded after the November sell-off; Unusual Machines rose 5% and AeroVironment 4%."
+        },
+        {
+          "title": "Ondas vs. AeroVironment: Which Drone Stock Is the Better Buy?",
+          "outlet": "Zacks",
+          "url": "https://www.zacks.com/stock/news/3051034/ondas-vs-aerovironment-which-drone-stock-is-the-better-buy",
+          "date": "2026-12-28",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "opinion",
+          "companies": [
+            "ONDS",
+            "AVAV"
+          ],
+          "summary": "Compares the two drone makers, citing Ondas's Q3 revenue up more than 16-fold to US$167.5M and a backlog of about US$835M."
+        },
+        {
+          "title": "Why Defense and Drone Stocks Are Buzzing Into Year-End",
+          "outlet": "Kalkine Media",
+          "url": "https://kalkine.com/news/industrials/why-defense-and-drone-stocks-are-buzzing-into-year-end",
+          "date": "2026-12-28",
+          "approxDate": true,
+          "platform": "news",
+          "country": "other",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "KTOS",
+            "AVAV",
+            "RCAT"
+          ],
+          "summary": "Year-end look at the defense and drone rally, watching for new Kratos and AeroVironment contracts and Red Cat's next steps on its Steyr Motors deal."
         }
       ],
       "dataPages": [
