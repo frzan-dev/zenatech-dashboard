@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "meta": {
     "title": "ZenaTech media monitor",
-    "lastUpdated": "2026-12-30T07:00:27-05:00",
+    "lastUpdated": "2026-12-31T07:00:53-05:00",
     "windowDays": 182,
     "refresh": "Daily at 7:00 AM Eastern",
     "footerNote": "Data approximated from free public sources. Click any link to verify. Updated daily at 7:00 AM EST. Password: Toronto",
@@ -649,17 +649,6 @@
           "summary": "Paid investor-news brief repeating the update: about C$20M of fiscal 2027 revenue is expected from contracts already signed."
         },
         {
-          "title": "ZenaTech to Showcase Drone as a Service Growth and ZenaDrone Defense Solutions at Series of US and Global Investor and Defense Events",
-          "outlet": "BNN Bloomberg",
-          "url": "https://www.bnnbloomberg.ca/press-releases/2026/07/02/zenatech-to-showcase-drone-as-a-service-growth-and-zenadrone-defense-solutions-at-series-of-us-and-global-investor-and-defense-events/",
-          "date": "2026-07-02",
-          "platform": "news",
-          "country": "CA",
-          "sentiment": "neutral",
-          "kind": "press-release",
-          "summary": "Calendar of July investor and defense events, including a Jul 15 Miami presentation and APSCON Unmanned on Jul 15–17."
-        },
-        {
           "title": "ZenaTech initiated with a Neutral at Chardan",
           "outlet": "TipRanks (The Fly)",
           "url": "https://www.tipranks.com/news/the-fly/zenatech-initiated-with-a-neutral-at-chardan-thefly-news",
@@ -759,6 +748,17 @@
           "sentiment": "neutral",
           "kind": "article",
           "summary": "Paid-wire watchlist: ZENA closed at about US$0.41 on Dec 28, and short interest rose to about 15.1M shares in mid-December from 13.4M at end-November."
+        },
+        {
+          "title": "Emerging Growth Research Highlights ZenaTech's Expanding Drone-As-A-Service Platform and Expected Revenue Growth",
+          "outlet": "ACCESS Newswire",
+          "url": "https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/emerging-growth-research-highlights-zenatechs-expanding-drone-as-1567589",
+          "date": "2026-12-30",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Wire release announcing an Emerging Growth Research flash report that repeats guidance of about C$40M 2026 revenue and C$100M for 2027, about C$20M under contract."
         }
       ],
       "dataPages": [
@@ -808,7 +808,7 @@
       "id": "drones",
       "label": "ZenaDrone / DaaS / Clients",
       "headline": "Acquisitions, survey contracts and defense tests drive the DaaS story",
-      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 25 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative, a non-binding Rattler Medical MOU on battlefield blood delivery). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027. A Dec 22 release pitched ZenaDrone for the Pentagon's projected US$11.7B drone plan, though no contract award was announced.",
+      "summary": "Six months of mostly company-issued coverage: Drone as a Service acquisitions 25 to 29, solar and DOT survey wins, ZenaWorx, and defense programs (Interceptor P-1 flight tests, in-house circuit boards for Blue UAS, Canada's Defence Drone Initiative, a non-binding Rattler Medical MOU on battlefield blood delivery). Third-party defense outlets report the ZenaDrone 2000's first flight is now expected in 2027. A Dec 22 release pitched ZenaDrone for the Pentagon's projected US$11.7B drone plan, though no contract award was announced. On Dec 30 it announced an IQ Rover ground-robot prototype, now in testing in the UAE.",
       "reach": {
         "value": 4500000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -1513,6 +1513,29 @@
           "sentiment": "positive",
           "kind": "article",
           "summary": "Trade-press write-up of the ZenaDrone and Rattler Medical plan to fly temperature-controlled blood to military medics."
+        },
+        {
+          "title": "ZenaTech (NASDAQ: ZENA) Develops Autonomous Ground Robot Prototype Targeting U.S. Defense and Commercial Applications",
+          "outlet": "GlobeNewswire",
+          "url": "https://www.globenewswire.com/news-release/2026/12/30/3428548/0/en/zenatech-nasdaq-zena-develops-autonomous-ground-robot-prototype-targeting-u-s-defense-and-commercial-applications.html",
+          "date": "2026-12-30",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "press-release",
+          "summary": "Company release on the IQ Rover, a four-wheeled LiDAR ground robot prototype in testing in the UAE, with a second version planned for field trials in 2027."
+        },
+        {
+          "title": "ZenaTech develops autonomous ground robot prototype for defense and commercial use",
+          "outlet": "StreetInsider",
+          "url": "https://www.streetinsider.com/Corporate+News/ZenaTech+develops+autonomous+ground+robot+prototype+for+defense+and+commercial+use/27525819.html",
+          "date": "2026-12-30",
+          "approxDate": true,
+          "platform": "news",
+          "country": "US",
+          "sentiment": "neutral",
+          "kind": "article",
+          "summary": "Short write-up of the IQ Rover prototype, aimed at Defense Department site surveys and inspections and at the company's land-survey services."
         }
       ],
       "dataPages": [
@@ -1537,7 +1560,7 @@
       "id": "competitors",
       "label": "Competitors",
       "headline": "Record drone sales, then a Gauntlet II sell-off",
-      "summary": "Six months of peer coverage: record Q2 results at Ondas, Red Cat, Unusual Machines and Kratos, and big deals (Ondas–DZYNE, Axon–Skydio, Anduril's Arsenal-2 shipyard). In November, Red Cat pulled its 2026 target after Gauntlet II and drone stocks sold off; December brought AeroVironment's record quarter, an Army counter-drone contract worth up to US$500M for Ondas's DZYNE unit, and gains on an FAA waiver and Pentagon drone funding: by Dec 22, AeroVironment was up about 61% over 30 days, though most peers remain well down for 2026.",
+      "summary": "Six months of peer coverage: record Q2 results at Ondas, Red Cat, Unusual Machines and Kratos, and big deals (Ondas–DZYNE, Axon–Skydio, Anduril's Arsenal-2 shipyard). In November, Red Cat pulled its 2026 target after Gauntlet II and drone stocks sold off; December brought AeroVironment's record quarter, an Army counter-drone contract worth up to US$500M for Ondas's DZYNE unit, and gains on an FAA waiver and Pentagon drone funding: by Dec 22, AeroVironment was up about 61% over 30 days, though most peers remain well down for 2026, and drone stocks slid again on Dec 30 after the Fed minutes, leaving Red Cat down about 72% for the year.",
       "reach": {
         "value": 12000000,
         "note": "Rough estimate of readers of the listed items over six months. Check outlet audiences on Similarweb.",
@@ -2967,6 +2990,36 @@
             "RCAT"
           ],
           "summary": "Year-end look at the defense and drone rally, watching for new Kratos and AeroVironment contracts and Red Cat's next steps on its Steyr Motors deal."
+        },
+        {
+          "title": "'Integrated Unmanned Systems Represent a Significant Growth Opportunity,' Says Ondas CEO Eric Brock. The Stock Just Rose 5% on a $15 Million Order but Is Still Down 47% This Year",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/29/integrated-unmanned-systems-represent-a-significant-growth-opportunity-says-ondas-ceo-eric-brock-the-stock-just-rose-5-on-a-15-million-order-but-is-still-down-47-this-year/",
+          "date": "2026-12-29",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "positive",
+          "kind": "article",
+          "companies": [
+            "ONDS"
+          ],
+          "summary": "Ondas rose about 5% on a US$15M order, though it was still down about 47% for 2026."
+        },
+        {
+          "title": "Red Cat Is Down 7% Today and 72% This Year as Drone Stocks Slide After the Fed Minutes. What Will It Take to Get RCAT Stock Back to $3?",
+          "outlet": "24/7 Wall St.",
+          "url": "https://247wallst.com/investing/2026/12/30/red-cat-is-down-7-today-and-72-this-year-as-drone-stocks-slide-after-the-fed-minutes-what-will-it-take-to-get-rcat-stock-back-to-3/",
+          "date": "2026-12-30",
+          "platform": "news",
+          "country": "US",
+          "sentiment": "negative",
+          "kind": "article",
+          "companies": [
+            "RCAT",
+            "AVAV",
+            "KTOS"
+          ],
+          "summary": "Drone stocks slid after the Fed minutes; Red Cat fell about 7% to US$2.21, down about 72% for 2026, with AeroVironment down 47% and Kratos 58% for the year."
         }
       ],
       "dataPages": [
